@@ -318,7 +318,18 @@ fun ProfileSettingsScreen(
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(text = stringResource(R.string.settings_server_title), style = MaterialTheme.typography.titleMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    FilterChip(
+                        selected = urlDraft.contains("onrender.com"),
+                        onClick = { urlDraft = BuildConfig.BACKEND_BASE_URL },
+                        label = { Text(stringResource(R.string.settings_server_preset_cloud)) },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    )
                     FilterChip(
                         selected = urlDraft.contains("10.0.2.2"),
                         onClick = { urlDraft = "http://10.0.2.2:5001/" },

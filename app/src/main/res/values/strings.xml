@@ -198,6 +198,7 @@
     <string name="settings_privacy_note">By default, audio is deleted immediately after scoring unless you opt in above. Your recordings and transcripts are never used to expose API keys—all AI calls run through SpeakUp\'s encrypted backend.</string>
     <string name="settings_view_privacy">View Full Privacy Notice</string>
     <string name="settings_server_title">AI Tutor Server</string>
+    <string name="settings_server_preset_cloud">Cloud (Render)</string>
     <string name="settings_server_preset_emulator">Emulator</string>
     <string name="settings_server_preset_usb">USB Phone</string>
     <string name="settings_server_url_label">Backend URL</string>

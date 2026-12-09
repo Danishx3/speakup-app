@@ -21,10 +21,9 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Local Express dev server on Android Emulator (`10.0.2.2:5001/`);
-        // for Firebase Functions emulator/prod, set `<origin>/<project>/us-central1/api/`.
+        // Production/free Render backend URL (overridable in-app via Profile -> AI Tutor Server).
         // Zero third-party API keys are ever stored in the Android client.
-        buildConfigField("String", "BACKEND_BASE_URL", "\"http://10.0.2.2:5001/\"")
+        buildConfigField("String", "BACKEND_BASE_URL", "\"https://speakup-backend-wpom.onrender.com/\"")
         buildConfigField("boolean", "USE_FAKE_DATA", "true")
     }
 
