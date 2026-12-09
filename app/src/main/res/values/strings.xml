@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SpeakUp</string>
+    <string name="app_tagline">Speak English with confidence, every day.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_lessons">Lessons</string>
+    <string name="nav_review">Review</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_profile">Profile</string>
+    <string name="back">Back</string>
+    <string name="continue_label">Continue</string>
+    <string name="skip_for_now">Skip for now</string>
+    <string name="done_label">Done</string>
+    <string name="next_label">Next</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_slide1_title">Practice Real Conversations</string>
+    <string name="onboarding_slide1_body">Talk out loud with a friendly AI tutor in 15-minute structured lessons built around real-life situations.</string>
+    <string name="onboarding_slide2_title">Speak Without Fear</string>
+    <string name="onboarding_slide2_body">SpeakUp needs microphone access so you can answer drills, role-play, and get gentle pronunciation tips.</string>
+    <string name="onboarding_slide3_title">Choose Your Goal Track</string>
+    <string name="onboarding_slide3_body">We tailor your daily speaking lessons around what matters most to you right now.</string>
+    <string name="grant_mic_permission">Allow Microphone</string>
+    <string name="mic_permission_granted">Microphone Ready</string>
+    <string name="mic_permission_needed">Microphone permission is helpful for speaking practice.</string>
+    <string name="get_started">Start Practicing</string>
+
+    <!-- Goal Tracks -->
+    <string name="goal_daily">Daily Conversation</string>
+    <string name="goal_office">Workplace &amp; Office</string>
+    <string name="goal_interview">Job Interviews</string>
+    <string name="goal_travel">Travel &amp; Dining</string>
+    <string name="goal_ielts">IELTS Speaking</string>
+
+    <!-- Auth -->
+    <string name="auth_welcome_title">Welcome to SpeakUp</string>
+    <string name="auth_welcome_subtitle">Sign in to save your streak, speaking level, and review cards.</string>
+    <string name="auth_sign_in">Sign In</string>
+    <string name="auth_sign_up">Create Account</string>
+    <string name="auth_name_label">Your Name</string>
+    <string name="auth_email_label">Email Address</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_google_button">Continue with Google</string>
+    <string name="auth_demo_button">Try Demo Mode (Offline Preview)</string>
+    <string name="auth_switch_to_signup">New here? Create an account</string>
+    <string name="auth_switch_to_signin">Already have an account? Sign in</string>
+    <string name="auth_google_not_configured">Google Sign-In requires a configured Firebase project. Use Demo Mode for preview.</string>
+    <string name="auth_error_empty_fields">Please fill in your email and password.</string>
+    <string name="auth_error_generic">Authentication failed. Please check your credentials and try again.</string>
+
+    <!-- Placement Test -->
+    <string name="placement_title">Quick Speaking Check</string>
+    <string name="placement_subtitle">Answer 5 short questions aloud so we can place you at the right CEFR level.</string>
+    <string name="placement_question_counter">Question %1$d of %2$d</string>
+    <string name="placement_tap_to_answer">Tap mic to record your answer</string>
+    <string name="placement_recorded_sample">Your spoken answer:</string>
+    <string name="placement_hear_question">Hear Question</string>
+    <string name="placement_analyzing">Evaluating your speaking level…</string>
+    <string name="placement_offline_estimate">Estimate Locally (Offline)</string>
+    <string name="placement_finish">See My Level</string>
+    <string name="placement_result_title">Your Recommended Level</string>
+    <string name="placement_confidence">Confidence: %1$d%%</string>
+    <string name="placement_focus_areas">Focus Areas</string>
+    <string name="placement_start_learning">Go to My Lessons</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Hi, %1$s!</string>
+    <string name="home_level_badge">Level %1$s • %2$s</string>
+    <string name="home_streak_days">%1$d day streak</string>
+    <string name="home_xp_points">%1$d XP</string>
+    <string name="home_daily_goal">Daily goal: %1$d / %2$d min</string>
+    <string name="home_todays_lesson">Today\'s Lesson</string>
+    <string name="home_start_lesson">Start 18-Min Session</string>
+    <string name="home_review_due_title">Review Due</string>
+    <string name="home_review_due_count">%1$d cards ready</string>
+    <string name="home_review_now">Review Now</string>
+    <string name="home_free_talk_title">Free Talk</string>
+    <string name="home_free_talk_subtitle">Chat openly on any topic with your AI partner</string>
+    <string name="home_start_free_talk">Open Free Talk</string>
+    <string name="home_placement_banner">Want to check your level? Take the 5-question speaking test.</string>
+    <string name="home_take_placement">Take Placement Test</string>
+
+    <!-- Level Map -->
+    <string name="level_map_title">Curriculum Map</string>
+    <string name="level_map_subtitle">Complete each unit to unlock the next conversation challenge.</string>
+    <string name="unit_status_completed">Completed</string>
+    <string name="unit_status_unlocked">Ready</string>
+    <string name="unit_status_locked">Locked</string>
+    <string name="unit_minutes">%1$d min</string>
+    <string name="unit_start">Practice Unit</string>
+
+    <!-- Lesson Session (6 steps) -->
+    <string name="session_step_progress">Step %1$d of 6 • %2$s</string>
+    <string name="session_step_1">Warm-up</string>
+    <string name="session_step_2">Pattern Intro</string>
+    <string name="session_step_3">Controlled Drill</string>
+    <string name="session_step_4">Role-Play</string>
+    <string name="session_step_5">Feedback Report</string>
+    <string name="session_step_6">Review</string>
+
+    <string name="warmup_subtitle">Answer casually by voice to measure your speaking pace.</string>
+    <string name="warmup_baseline_label">Fluency baseline: %1$d WPM • %2$d pauses</string>
+    <string name="pattern_listen">Hear Example</string>
+    <string name="pattern_repeat">Repeat Aloud</string>
+    <string name="pattern_score">Pronunciation: %1$d%%</string>
+    <string name="pattern_vocab_title">Key Vocabulary</string>
+    <string name="drill_counter">Drill %1$d of %2$d</string>
+    <string name="drill_you_said">You said: \"%1$s\"</string>
+    <string name="drill_almost_title">Almost! Try this:</string>
+    <string name="drill_great_title">Nice job!</string>
+    <string name="roleplay_your_goal">Your goal: %1$s</string>
+    <string name="roleplay_final_criteria">Success checklist</string>
+    <string name="roleplay_wrapup_note">Nice conversation! Tap Continue when you\'re ready for your feedback report.</string>
+    <string name="roleplay_hold_to_speak">Hold to Speak</string>
+    <string name="roleplay_auto_silence">Auto-detect silence</string>
+    <string name="roleplay_recording_now">Listening…</string>
+    <string name="roleplay_turn_counter">Turn %1$d / %2$d</string>
+    <string name="session_generating_feedback">Analyzing your speaking session…</string>
+    <string name="session_retry_feedback">Retry Feedback Report</string>
+    <string name="session_use_offline_report">View Offline Summary Instead</string>
+    <string name="session_view_full_report">Open Full Feedback Report</string>
+    <string name="session_finish_unit">Finish Lesson &amp; Save XP</string>
+
+    <!-- Task Types -->
+    <string name="task_repeat_after_me">Repeat After Me</string>
+    <string name="task_sentence_transform">Sentence Transform</string>
+    <string name="task_quick_qa">Quick Q&amp;A</string>
+    <string name="task_picture_describe">Picture Describe (60s)</string>
+    <string name="task_role_play">Role-Play</string>
+    <string name="task_storytelling">Storytelling</string>
+    <string name="task_debate">Debate</string>
+    <string name="task_one_minute">1-Minute Challenge</string>
+    <string name="task_fix_mistake">Fix the Mistake</string>
+    <string name="task_wrong_sentence_label">Incorrect sentence:</string>
+    <string name="task_hint_label">Hint: %1$s</string>
+    <string name="task_timer_seconds">%1$ds</string>
+
+    <!-- Feedback Report -->
+    <string name="feedback_title">Session Feedback</string>
+    <string name="feedback_overall_score">Overall</string>
+    <string name="feedback_grammar">Grammar</string>
+    <string name="feedback_vocabulary">Vocabulary</string>
+    <string name="feedback_fluency">Fluency</string>
+    <string name="feedback_patterns">Patterns</string>
+    <string name="feedback_strengths">What Went Well</string>
+    <string name="feedback_top_mistakes">Top Things to Polish</string>
+    <string name="feedback_you_said">You said:</string>
+    <string name="feedback_try_saying">Almost! Try this:</string>
+    <string name="feedback_hear_correct">Hear Correct Version</string>
+    <string name="feedback_next_step">Next Step</string>
+    <string name="feedback_go_to_review">Practice Corrected Sentences</string>
+
+    <!-- Review Cards -->
+    <string name="review_title">Spaced Repetition Review</string>
+    <string name="review_subtitle">Say each corrected sentence aloud to lock it into memory.</string>
+    <string name="review_interval_days">Interval: %1$d d</string>
+    <string name="review_empty_title">All Caught Up!</string>
+    <string name="review_empty_subtitle">You have no review cards due right now. Great consistency!</string>
+    <string name="review_speak_prompt">Speak the corrected sentence aloud</string>
+    <string name="review_pronunciation_score">Pronunciation score: %1$d%%</string>
+    <string name="review_mark_correct">Nailed It</string>
+    <string name="review_mark_retry">Practice Again Tomorrow</string>
+
+    <!-- Free Talk -->
+    <string name="freetalk_title">Free Talk Partner</string>
+    <string name="freetalk_subtitle">Pick a topic or enter your own. Your AI partner replies naturally without interrupting.</string>
+    <string name="freetalk_choose_topic">Topic</string>
+    <string name="freetalk_custom_topic_chip">Custom Topic</string>
+    <string name="freetalk_custom_topic_hint">e.g., Preparing for a move to London</string>
+    <string name="freetalk_start_topic">Start Topic</string>
+    <string name="freetalk_hint_button">Need a starter phrase?</string>
+
+    <!-- Progress -->
+    <string name="progress_title">Your Progress</string>
+    <string name="progress_sessions_done">Sessions</string>
+    <string name="progress_minutes_spoken">Minutes Spoken</string>
+    <string name="progress_chart_title">Fluency, Grammar &amp; Pronunciation</string>
+    <string name="progress_chart_legend">Blue: Fluency • Orange: Grammar • Teal: Pronunciation</string>
+    <string name="progress_common_errors">Most Common Error Types</string>
+    <string name="progress_extra_drill_badge">Extra drills added (3+ sessions)</string>
+    <string name="progress_error_count">%1$d times</string>
+
+    <!-- Profile & Settings -->
+    <string name="settings_title">Profile &amp; Settings</string>
+    <string name="settings_accent">Tutor Accent</string>
+    <string name="settings_speed">Speech Speed</string>
+    <string name="settings_daily_goal">Daily Practice Goal</string>
+    <string name="settings_goal_minutes">%1$d min / day</string>
+    <string name="settings_goal_track">Goal Track</string>
+    <string name="settings_reminder">Daily Practice Reminder</string>
+    <string name="settings_reminder_time">Reminder at %1$02d:%2$02d</string>
+    <string name="settings_change_time">Change Time</string>
+    <string name="settings_pick_reminder_time">Choose Reminder Time</string>
+    <string name="settings_privacy_section">Audio &amp; Privacy</string>
+    <string name="settings_save_audio">Save my voice recordings</string>
+    <string name="settings_privacy_note">By default, audio is deleted immediately after scoring unless you opt in above. Your recordings and transcripts are never used to expose API keys—all AI calls run through SpeakUp\'s encrypted backend.</string>
+    <string name="settings_view_privacy">View Full Privacy Notice</string>
+    <string name="settings_server_title">AI Tutor Server</string>
+    <string name="settings_server_preset_emulator">Emulator</string>
+    <string name="settings_server_preset_usb">USB Phone</string>
+    <string name="settings_server_url_label">Backend URL</string>
+    <string name="settings_server_test">Save &amp; Test Connection</string>
+    <string name="settings_server_connected">Connected: %1$s</string>
+    <string name="settings_server_failed">Could not reach server. Make sure npm run dev:local is running.</string>
+    <string name="settings_plan_limit">Free plan: 10 min/day live AI voice included</string>
+    <string name="reminder_channel_name">Daily Practice Reminders</string>
+    <string name="reminder_channel_description">Encouraging daily notifications to keep your speaking streak alive.</string>
+    <string name="reminder_notification_title">Time for your 15-min English chat!</string>
+    <string name="reminder_notification_body">Keep your streak going—practice one short conversation today.</string>
+    <string name="settings_logout">Log Out</string>
+    <string name="settings_delete_account">Delete Account</string>
+    <string name="settings_delete_confirm_title">Delete your account?</string>
+    <string name="settings_delete_confirm_body">This permanently removes your profile, progress, and cached review cards.</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+
+    <!-- Mic & Audio States -->
+    <string name="mic_tap_to_speak">Tap to Speak</string>
+    <string name="mic_tap_to_stop">Tap to Stop</string>
+    <string name="mic_listening">Listening…</string>
+    <string name="voice_processing">Understanding your speech…</string>
+    <string name="voice_tutor_speaking">Tutor is speaking…</string>
+    <string name="error_noisy_audio">I couldn\'t hear that clearly, please try again.</string>
+    <string name="error_no_internet">No internet connection or tutor server offline. Please try again.</string>
+    <string name="error_mic_permission">Microphone permission is needed to record your voice.</string>
+    <string name="error_empty_audio">Hold or speak a bit longer so we can hear you clearly.</string>
+    <string name="error_daily_quota">You\'ve reached today\'s 10-minute free voice limit. Try review cards or come back tomorrow!</string>
+    <string name="error_generic_voice">Something went wrong with voice processing. Please try again.</string>
+</resources>

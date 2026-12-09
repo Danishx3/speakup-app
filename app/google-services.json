@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "869928623901",
+    "project_id": "speakup-tutor-202612",
+    "storage_bucket": "speakup-tutor-202612.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:869928623901:android:d48e85b8f79f92f4d84bf4",
+        "android_client_info": {
+          "package_name": "com.speakup.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKUjzayUIM9LsEdVNOhyaVaH3ST2i6m9I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

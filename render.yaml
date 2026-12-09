@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: speakup-backend
+    runtime: node
+    plan: free
+    rootDir: functions
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: STT_PROVIDER
+        value: deepgram
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_FAST_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_SMART_MODEL
+        value: gemini-3.5-flash-lite
+      - key: TTS_PROVIDER
+        value: deepgram
+      - key: PRONUNCIATION_PROVIDER
+        value: stt-fallback
+      - key: USE_MOCK_PROVIDERS
+        value: "false"
+      - key: ALLOW_DEV_USER
+        value: "true"
+      - key: DEEPGRAM_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
