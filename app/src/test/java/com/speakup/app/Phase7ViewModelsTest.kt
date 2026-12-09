@@ -54,18 +54,18 @@ class Phase7ViewModelsTest {
     }
 
     @Test
-    fun `AuthViewModel validates empty fields and supports demo sign in`() = runTest {
+    fun `AuthViewModel validates empty name and saves user name without login`() = runTest {
         val authRepo = mockk<AuthRepository>()
-        val demoUser = UserProfile(uid = "demo", displayName = "Alex", email = "alex@speakup.demo")
-        coEvery { authRepo.signInDemoMode(any()) } returns Result.success(demoUser)
+        val localUser = UserProfile(uid = "user-1", displayName = "Danish", email = "")
+        coEvery { authRepo.signInDemoMode("Danish") } returns Result.success(localUser)
 
         val vm = AuthViewModel(authRepo)
         var navigated = false
-        vm.submitEmailAuth("", "", "") { navigated = true }
-        assertEquals(AuthError.EmptyFields, vm.uiState.value.error)
+        vm.saveNameAndContinue("   ") { navigated = true }
+        assertEquals(AuthError.EmptyName, vm.uiState.value.error)
         assertEquals(false, navigated)
 
-        vm.signInDemo { navigated = true }
+        vm.saveNameAndContinue("Danish") { navigated = true }
         advanceUntilIdle()
         assertTrue(navigated)
     }

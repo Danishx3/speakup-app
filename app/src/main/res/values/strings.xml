@@ -34,21 +34,13 @@
     <string name="goal_travel">Travel &amp; Dining</string>
     <string name="goal_ielts">IELTS Speaking</string>
 
-    <!-- Auth -->
-    <string name="auth_welcome_title">Welcome to SpeakUp</string>
-    <string name="auth_welcome_subtitle">Sign in to save your streak, speaking level, and review cards.</string>
-    <string name="auth_sign_in">Sign In</string>
-    <string name="auth_sign_up">Create Account</string>
+    <!-- Welcome Name (No Login) -->
+    <string name="auth_welcome_title">What\'s your name?</string>
+    <string name="auth_welcome_subtitle">Enter your name so your AI friend knows how to greet you—no login or password needed.</string>
     <string name="auth_name_label">Your Name</string>
-    <string name="auth_email_label">Email Address</string>
-    <string name="auth_password_label">Password</string>
-    <string name="auth_google_button">Continue with Google</string>
-    <string name="auth_demo_button">Try Demo Mode (Offline Preview)</string>
-    <string name="auth_switch_to_signup">New here? Create an account</string>
-    <string name="auth_switch_to_signin">Already have an account? Sign in</string>
-    <string name="auth_google_not_configured">Google Sign-In requires a configured Firebase project. Use Demo Mode for preview.</string>
-    <string name="auth_error_empty_fields">Please fill in your email and password.</string>
-    <string name="auth_error_generic">Authentication failed. Please check your credentials and try again.</string>
+    <string name="auth_name_hint">e.g., Danish</string>
+    <string name="auth_continue_button">Start Learning</string>
+    <string name="auth_error_empty_name">Please enter your name to continue.</string>
 
     <!-- Placement Test -->
     <string name="placement_title">Quick Speaking Check</string>
@@ -210,10 +202,10 @@
     <string name="reminder_channel_description">Encouraging daily notifications to keep your speaking streak alive.</string>
     <string name="reminder_notification_title">Time for your 15-min English chat!</string>
     <string name="reminder_notification_body">Keep your streak going—practice one short conversation today.</string>
-    <string name="settings_logout">Log Out</string>
-    <string name="settings_delete_account">Delete Account</string>
-    <string name="settings_delete_confirm_title">Delete your account?</string>
-    <string name="settings_delete_confirm_body">This permanently removes your profile, progress, and cached review cards.</string>
+    <string name="settings_logout">Change Name</string>
+    <string name="settings_delete_account">Reset Progress</string>
+    <string name="settings_delete_confirm_title">Reset your progress?</string>
+    <string name="settings_delete_confirm_body">This clears your name, streak, XP, and review cards on this device.</string>
     <string name="cancel">Cancel</string>
     <string name="confirm">Confirm</string>
 

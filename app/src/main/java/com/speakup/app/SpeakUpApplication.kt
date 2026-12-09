@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.speakup.app.data.local.UserPreferencesDataSource
+import com.speakup.app.data.remote.BackendAuthInterceptor
 import com.speakup.app.data.remote.DynamicBackendUrlInterceptor
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
@@ -25,12 +26,18 @@ class SpeakUpApplication : Application(), Configuration.Provider {
     @Inject
     lateinit var urlInterceptor: DynamicBackendUrlInterceptor
 
+    @Inject
+    lateinit var authInterceptor: BackendAuthInterceptor
+
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun onCreate() {
         super.onCreate()
         appScope.launch {
             urlInterceptor.activeBaseUrl = preferencesDataSource.backendUrl.first()
+            preferencesDataSource.userProfile.collect { profile ->
+                authInterceptor.localUserId = profile.uid
+            }
         }
     }
 

@@ -121,7 +121,7 @@ class AuthRepositoryImpl @Inject constructor(
 
     override suspend fun signInDemoMode(name: String): Result<UserProfile> {
         return runCatching {
-            preferences.setDemoSignedIn(true, name = name, email = "${name.lowercase()}@speakup.demo")
+            preferences.setDemoSignedIn(true, name = name, email = "")
             preferences.userProfile.first()
         }
     }

@@ -17,6 +17,7 @@ import com.speakup.app.domain.model.UserProfile
 import com.speakup.app.domain.service.StreakCalculator
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDate
+import java.util.UUID
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -53,9 +54,9 @@ class UserPreferencesDataSource @Inject constructor(
 
     val userProfile: Flow<UserProfile> = context.userPrefsDataStore.data.map { prefs ->
         UserProfile(
-            uid = prefs[Keys.UID] ?: "demo-user",
-            displayName = prefs[Keys.DISPLAY_NAME] ?: "Alex",
-            email = prefs[Keys.EMAIL] ?: "alex@speakup.demo",
+            uid = prefs[Keys.UID] ?: "speakup-user",
+            displayName = prefs[Keys.DISPLAY_NAME] ?: "Friend",
+            email = prefs[Keys.EMAIL] ?: "",
             currentLevel = CefrLevel.entries.firstOrNull { it.name == prefs[Keys.LEVEL] } ?: CefrLevel.B1,
             goalTrack = GoalTrack.entries.firstOrNull { it.name == prefs[Keys.GOAL_TRACK] } ?: GoalTrack.DAILY,
             streakDays = prefs[Keys.STREAK_DAYS] ?: 6,
@@ -90,7 +91,10 @@ class UserPreferencesDataSource @Inject constructor(
     suspend fun setDemoSignedIn(signedIn: Boolean, name: String? = null, email: String? = null) {
         context.userPrefsDataStore.edit { prefs ->
             prefs[Keys.DEMO_SIGNED_IN] = signedIn
-            if (name != null) prefs[Keys.DISPLAY_NAME] = name
+            if (prefs[Keys.UID].isNullOrBlank()) {
+                prefs[Keys.UID] = "user-${UUID.randomUUID().toString().take(8)}"
+            }
+            if (!name.isNullOrBlank()) prefs[Keys.DISPLAY_NAME] = name.trim()
             if (email != null) prefs[Keys.EMAIL] = email
         }
     }

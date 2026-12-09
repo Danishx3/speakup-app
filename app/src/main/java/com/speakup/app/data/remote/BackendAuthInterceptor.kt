@@ -2,7 +2,6 @@ package com.speakup.app.data.remote
 
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
-import com.speakup.app.BuildConfig
 import okhttp3.Interceptor
 import okhttp3.Response
 import java.util.concurrent.TimeUnit
@@ -13,6 +12,9 @@ import javax.inject.Singleton
 class BackendAuthInterceptor @Inject constructor(
     private val firebaseAuth: FirebaseAuth
 ) : Interceptor {
+
+    @Volatile
+    var localUserId: String = "speakup-user"
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val original = chain.request()
@@ -26,8 +28,8 @@ class BackendAuthInterceptor @Inject constructor(
             if (!token.isNullOrBlank()) {
                 builder.header("Authorization", "Bearer $token")
             }
-        } else if (BuildConfig.DEBUG) {
-            builder.header("X-Dev-User-Id", "android-demo-user")
+        } else {
+            builder.header("X-Dev-User-Id", localUserId)
         }
 
         return chain.proceed(builder.build())
