@@ -59,10 +59,10 @@ class UserPreferencesDataSource @Inject constructor(
             email = prefs[Keys.EMAIL] ?: "",
             currentLevel = CefrLevel.entries.firstOrNull { it.name == prefs[Keys.LEVEL] } ?: CefrLevel.B1,
             goalTrack = GoalTrack.entries.firstOrNull { it.name == prefs[Keys.GOAL_TRACK] } ?: GoalTrack.DAILY,
-            streakDays = prefs[Keys.STREAK_DAYS] ?: 6,
-            totalXp = prefs[Keys.TOTAL_XP] ?: 420,
+            streakDays = prefs[Keys.STREAK_DAYS] ?: 0,
+            totalXp = prefs[Keys.TOTAL_XP] ?: 0,
             dailyGoalMinutes = prefs[Keys.DAILY_GOAL_MIN] ?: 15,
-            todayPracticedSeconds = prefs[Keys.TODAY_PRACTICED_SEC] ?: 360,
+            todayPracticedSeconds = prefs[Keys.TODAY_PRACTICED_SEC] ?: 0,
             accent = AccentOption.entries.firstOrNull { it.name == prefs[Keys.ACCENT] } ?: AccentOption.AMERICAN,
             speechSpeed = SpeechSpeedOption.entries.firstOrNull { it.name == prefs[Keys.SPEECH_SPEED] }
                 ?: SpeechSpeedOption.NORMAL_1_0X,
@@ -143,9 +143,9 @@ class UserPreferencesDataSource @Inject constructor(
 
     suspend fun addXpAndPracticeTime(xpEarned: Int, practicedSeconds: Int) {
         context.userPrefsDataStore.edit { prefs ->
-            val currentXp = prefs[Keys.TOTAL_XP] ?: 420
-            val currentToday = prefs[Keys.TODAY_PRACTICED_SEC] ?: 360
-            val currentStreak = prefs[Keys.STREAK_DAYS] ?: 6
+            val currentXp = prefs[Keys.TOTAL_XP] ?: 0
+            val currentToday = prefs[Keys.TODAY_PRACTICED_SEC] ?: 0
+            val currentStreak = prefs[Keys.STREAK_DAYS] ?: 0
             val lastDate = prefs[Keys.LAST_PRACTICE_DATE]
 
             val streakResult = StreakCalculator.updateForPractice(

@@ -72,7 +72,6 @@ class HomeViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             curriculumRepository.ensureSeeded()
-            reviewRepository.ensureFakeSeeded()
         }
     }
 

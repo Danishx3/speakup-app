@@ -48,8 +48,7 @@ import androidx.lifecycle.viewModelScope
 import com.speakup.app.R
 import com.speakup.app.data.audio.RecordingResult
 import com.speakup.app.data.audio.VoiceAudioRecorder
-import com.speakup.app.data.seed.FakeSpeakUpData
-import com.speakup.app.domain.model.CefrLevel
+import com.speakup.app.data.seed.CurriculumSeedData
 import com.speakup.app.domain.model.PlacementResult
 import com.speakup.app.domain.model.VoiceError
 import com.speakup.app.domain.repository.CurriculumRepository
@@ -68,7 +67,7 @@ import javax.inject.Inject
 import kotlin.math.roundToInt
 
 data class PlacementUiState(
-    val questions: List<String> = FakeSpeakUpData.placementQuestions,
+    val questions: List<String> = CurriculumSeedData.placementQuestions,
     val currentIndex: Int = 0,
     val isRecording: Boolean = false,
     val isProcessingVoice: Boolean = false,
@@ -178,7 +177,7 @@ class PlacementViewModel @Inject constructor(
         val current = _uiState.value
         viewModelScope.launch {
             _uiState.value = current.copy(isEvaluating = true, voiceError = null)
-            val avgWpm = current.wpmSamples.filter { it > 0 }.average().takeIf { !it.isNaN() }?.roundToInt() ?: 105
+            val avgWpm = current.wpmSamples.filter { it > 0 }.average().takeIf { !it.isNaN() }?.roundToInt() ?: 0
             val fluencySummary = "$avgWpm WPM average, ${current.pauseTotal} pauses > 2s across 5 answers"
 
             val res = sessionRepository.submitPlacementTest(
@@ -196,27 +195,6 @@ class PlacementViewModel @Inject constructor(
                     voiceError = VoiceError.NoInternet
                 )
             }
-        }
-    }
-
-    fun estimateLocallyOffline() {
-        val answers = _uiState.value.answers
-        val avgWords = answers.map { it.split(Regex("\\s+")).size }.average().takeIf { !it.isNaN() } ?: 10.0
-        val estimatedLevel = when {
-            avgWords < 7 -> CefrLevel.A2
-            avgWords < 16 -> CefrLevel.B1
-            else -> CefrLevel.B2
-        }
-        val fallback = PlacementResult(
-            level = estimatedLevel,
-            confidence = 0.72f,
-            reason = "Estimated locally from response length and fluency while offline.",
-            weakAreas = listOf("Present perfect", "Polite conditionals")
-        )
-        viewModelScope.launch {
-            preferencesRepository.setPlacementResult(fallback.level)
-            curriculumRepository.unlockUpToLevel(fallback.level)
-            _uiState.value = _uiState.value.copy(voiceError = null, result = fallback)
         }
     }
 
@@ -336,12 +314,12 @@ fun PlacementTestScreen(
                         VoiceErrorBanner(error = err)
                         if (state.answers.size >= state.questions.size) {
                             OutlinedButton(
-                                onClick = viewModel::estimateLocallyOffline,
+                                onClick = viewModel::evaluatePlacement,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .heightIn(min = 48.dp)
                             ) {
-                                Text(stringResource(R.string.placement_offline_estimate))
+                                Text(stringResource(R.string.placement_finish))
                             }
                         }
                     }

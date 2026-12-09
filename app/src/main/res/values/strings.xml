@@ -142,6 +142,7 @@
     <string name="feedback_try_saying">Almost! Try this:</string>
     <string name="feedback_hear_correct">Hear Correct Version</string>
     <string name="feedback_next_step">Next Step</string>
+    <string name="feedback_empty">No feedback report found yet. Complete a lesson session to view your analysis.</string>
     <string name="feedback_go_to_review">Practice Corrected Sentences</string>
 
     <!-- Review Cards -->
@@ -149,7 +150,7 @@
     <string name="review_subtitle">Say each corrected sentence aloud to lock it into memory.</string>
     <string name="review_interval_days">Interval: %1$d d</string>
     <string name="review_empty_title">All Caught Up!</string>
-    <string name="review_empty_subtitle">You have no review cards due right now. Great consistency!</string>
+    <string name="review_empty_subtitle">No review cards yet. Finish a lesson session to save your personalized corrections here.</string>
     <string name="review_speak_prompt">Speak the corrected sentence aloud</string>
     <string name="review_pronunciation_score">Pronunciation score: %1$d%%</string>
     <string name="review_mark_correct">Nailed It</string>
@@ -170,6 +171,8 @@
     <string name="progress_minutes_spoken">Minutes Spoken</string>
     <string name="progress_chart_title">Fluency, Grammar &amp; Pronunciation</string>
     <string name="progress_chart_legend">Blue: Fluency • Orange: Grammar • Teal: Pronunciation</string>
+    <string name="progress_chart_empty">Complete your first speaking lesson to see your fluency, grammar, and pronunciation progress over time.</string>
+    <string name="progress_errors_empty">No recorded mistakes yet—your error patterns will appear here after your first session.</string>
     <string name="progress_common_errors">Most Common Error Types</string>
     <string name="progress_extra_drill_badge">Extra drills added (3+ sessions)</string>
     <string name="progress_error_count">%1$d times</string>

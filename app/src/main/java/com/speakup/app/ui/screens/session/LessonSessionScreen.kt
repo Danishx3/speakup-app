@@ -51,7 +51,7 @@ import androidx.lifecycle.viewModelScope
 import com.speakup.app.R
 import com.speakup.app.data.audio.RecordingResult
 import com.speakup.app.data.audio.VoiceAudioRecorder
-import com.speakup.app.data.seed.FakeSpeakUpData
+import com.speakup.app.data.seed.CurriculumSeedData
 import com.speakup.app.domain.model.ChatMessage
 import com.speakup.app.domain.model.ConversationContext
 import com.speakup.app.domain.model.DrillFeedback
@@ -95,8 +95,8 @@ data class LessonSessionUiState(
     val feedbackError: String? = null,
     val voiceError: VoiceError? = null,
     val warmUpAnswered: Boolean = false,
-    val warmUpWpm: Int = 114,
-    val warmUpPauses: Int = 2,
+    val warmUpWpm: Int = 0,
+    val warmUpPauses: Int = 0,
     val activePatternRecordingKey: String? = null,
     val patternScores: Map<String, Int> = emptyMap(),
     val drillIndex: Int = 0,
@@ -141,7 +141,7 @@ class LessonSessionViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             val baseUnit = curriculumRepository.getUnitById(unitId)
-                ?: FakeSpeakUpData.seedUnits.first { it.id == "B1-1" }
+                ?: CurriculumSeedData.seedUnits.first { it.id == "B1-1" }
             val recurringErrors = runCatching { sessionRepository.getRecurringErrorTypes() }.getOrDefault(emptySet())
             val extraDrills = ExtraDrillGenerator.drillsForErrorTypes(recurringErrors)
             val unit = if (extraDrills.isEmpty()) baseUnit else baseUnit.copy(drills = baseUnit.drills + extraDrills)
@@ -208,7 +208,7 @@ class LessonSessionViewModel @Inject constructor(
                             _uiState.value = _uiState.value.copy(
                                 isProcessingVoice = false,
                                 warmUpAnswered = true,
-                                warmUpWpm = stt.wpm.takeIf { it > 0 } ?: 114,
+                                warmUpWpm = stt.wpm,
                                 warmUpPauses = stt.pauseCount
                             )
                         }.onFailure {
@@ -260,7 +260,7 @@ class LessonSessionViewModel @Inject constructor(
                             saveAudioOptIn = profile.saveAudioRecordings
                         )
                         result.onSuccess { words ->
-                            val avg = if (words.isEmpty()) 88 else words.map { it.accuracyScore }.average().roundToInt()
+                            val avg = if (words.isEmpty()) 0 else words.map { it.accuracyScore }.average().roundToInt()
                             val updated = _uiState.value.patternScores.toMutableMap().apply { put(key, avg) }
                             _uiState.value = _uiState.value.copy(isProcessingVoice = false, patternScores = updated)
                         }.onFailure {
@@ -526,18 +526,6 @@ class LessonSessionViewModel @Inject constructor(
         }
     }
 
-    fun useOfflineFallbackReport() {
-        val unit = _uiState.value.unit ?: return
-        val fallback = FakeSpeakUpData.fakeFeedbackReport(unitId = unit.id, unitTitle = unit.title)
-        viewModelScope.launch {
-            sessionRepository.saveReport(fallback)
-        }
-        _uiState.value = _uiState.value.copy(
-            feedbackError = null,
-            feedbackReport = fallback
-        )
-    }
-
     fun toggleReviewMistakeSpeak(index: Int, correctedSentence: String) {
         val cur = _uiState.value
         if (cur.activeReviewRecordingIdx != index) {
@@ -563,7 +551,7 @@ class LessonSessionViewModel @Inject constructor(
                             saveAudioOptIn = profile.saveAudioRecordings
                         )
                         res.onSuccess { words ->
-                            val score = if (words.isEmpty()) 90 else words.map { it.accuracyScore }.average().roundToInt()
+                            val score = if (words.isEmpty()) 0 else words.map { it.accuracyScore }.average().roundToInt()
                             val updated = _uiState.value.reviewScores.toMutableMap().apply { put(index, score) }
                             _uiState.value = _uiState.value.copy(isProcessingVoice = false, reviewScores = updated)
                         }.onFailure {
@@ -1106,14 +1094,6 @@ fun LessonSessionScreen(
                                         .heightIn(min = 52.dp)
                                 ) {
                                     Text(stringResource(R.string.session_retry_feedback))
-                                }
-                                OutlinedButton(
-                                    onClick = viewModel::useOfflineFallbackReport,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .heightIn(min = 52.dp)
-                                ) {
-                                    Text(stringResource(R.string.session_use_offline_report))
                                 }
                             }
                         }

@@ -44,7 +44,6 @@ import com.patrykandpatrick.vico.core.cartesian.data.CartesianValueFormatter
 import com.patrykandpatrick.vico.core.cartesian.data.lineSeries
 import com.patrykandpatrick.vico.core.cartesian.layer.LineCartesianLayer
 import com.speakup.app.R
-import com.speakup.app.data.seed.FakeSpeakUpData
 import com.speakup.app.domain.model.UserProgressStats
 import com.speakup.app.domain.repository.ProgressRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -62,7 +61,14 @@ class ProgressViewModel @Inject constructor(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = FakeSpeakUpData.fakeProgressStats
+            initialValue = UserProgressStats(
+                streakDays = 0,
+                totalXp = 0,
+                completedSessions = 0,
+                totalSpeakingMinutes = 0,
+                history = emptyList(),
+                commonErrors = emptyList()
+            )
         )
 }
 
@@ -153,29 +159,37 @@ fun ProgressScreen(
                 )
                 Spacer(modifier = Modifier.height(14.dp))
 
-                CartesianChartHost(
-                    chart = rememberCartesianChart(
-                        rememberLineCartesianLayer(
-                            lineProvider = LineCartesianLayer.LineProvider.series(
-                                LineCartesianLayer.rememberLine(
-                                    fill = LineCartesianLayer.LineFill.single(fill(Color(0xFF2563EB)))
-                                ),
-                                LineCartesianLayer.rememberLine(
-                                    fill = LineCartesianLayer.LineFill.single(fill(Color(0xFFF97316)))
-                                ),
-                                LineCartesianLayer.rememberLine(
-                                    fill = LineCartesianLayer.LineFill.single(fill(Color(0xFF0D9488)))
+                if (stats.history.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.progress_chart_empty),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                } else {
+                    CartesianChartHost(
+                        chart = rememberCartesianChart(
+                            rememberLineCartesianLayer(
+                                lineProvider = LineCartesianLayer.LineProvider.series(
+                                    LineCartesianLayer.rememberLine(
+                                        fill = LineCartesianLayer.LineFill.single(fill(Color(0xFF2563EB)))
+                                    ),
+                                    LineCartesianLayer.rememberLine(
+                                        fill = LineCartesianLayer.LineFill.single(fill(Color(0xFFF97316)))
+                                    ),
+                                    LineCartesianLayer.rememberLine(
+                                        fill = LineCartesianLayer.LineFill.single(fill(Color(0xFF0D9488)))
+                                    )
                                 )
-                            )
+                            ),
+                            startAxis = VerticalAxis.rememberStart(),
+                            bottomAxis = HorizontalAxis.rememberBottom(valueFormatter = bottomFormatter)
                         ),
-                        startAxis = VerticalAxis.rememberStart(),
-                        bottomAxis = HorizontalAxis.rememberBottom(valueFormatter = bottomFormatter)
-                    ),
-                    modelProducer = modelProducer,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(220.dp)
-                )
+                        modelProducer = modelProducer,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(220.dp)
+                    )
+                }
             }
         }
 
@@ -183,6 +197,21 @@ fun ProgressScreen(
             text = stringResource(R.string.progress_common_errors),
             style = MaterialTheme.typography.titleLarge
         )
+
+        if (stats.commonErrors.isEmpty()) {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = stringResource(R.string.progress_errors_empty),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
+        }
 
         stats.commonErrors.forEach { stat ->
             Card(

@@ -76,10 +76,6 @@ class ReviewCardsViewModel @Inject constructor(
     private val preferencesRepository: UserPreferencesRepository
 ) : ViewModel() {
 
-    init {
-        viewModelScope.launch { reviewRepository.ensureFakeSeeded() }
-    }
-
     val dueCards: StateFlow<List<ReviewCard>> = reviewRepository.observeDueCards()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
@@ -148,7 +144,7 @@ class ReviewCardsViewModel @Inject constructor(
                             saveAudioOptIn = profile.saveAudioRecordings
                         )
                         res.onSuccess { words ->
-                            val avg = if (words.isEmpty()) 85 else words.map { it.accuracyScore }.average().roundToInt()
+                            val avg = if (words.isEmpty()) 0 else words.map { it.accuracyScore }.average().roundToInt()
                             _isChecking.value = false
                             _lastCheck.value = ReviewCheckResult(
                                 averageScore = avg,

@@ -2,7 +2,7 @@ package com.speakup.app
 
 import androidx.lifecycle.SavedStateHandle
 import com.speakup.app.data.audio.VoiceAudioRecorder
-import com.speakup.app.data.seed.FakeSpeakUpData
+import com.speakup.app.data.seed.CurriculumSeedData
 import com.speakup.app.domain.model.SessionStep
 import com.speakup.app.domain.repository.CurriculumRepository
 import com.speakup.app.domain.repository.ReviewRepository
@@ -51,7 +51,7 @@ class LessonSessionViewModelTest {
         val prefsRepo = mockk<UserPreferencesRepository>(relaxed = true)
 
         every { audioRecorder.amplitude } returns MutableStateFlow(0f)
-        coEvery { curriculumRepo.getUnitById("B1-1") } returns FakeSpeakUpData.seedUnits.first { it.id == "B1-1" }
+        coEvery { curriculumRepo.getUnitById("B1-1") } returns CurriculumSeedData.seedUnits.first { it.id == "B1-1" }
 
         val savedState = SavedStateHandle(mapOf("unitId" to "B1-1"))
         val viewModel = LessonSessionViewModel(

@@ -10,7 +10,7 @@ import com.speakup.app.data.remote.PlacementResponseDto
 import com.speakup.app.data.remote.SpeakUpApiService
 import com.speakup.app.data.repository.CurriculumRepositoryImpl
 import com.speakup.app.data.repository.SessionRepositoryImpl
-import com.speakup.app.data.seed.FakeSpeakUpData
+import com.speakup.app.data.seed.CurriculumSeedData
 import com.speakup.app.domain.model.CefrLevel
 import com.speakup.app.domain.model.ErrorType
 import com.speakup.app.domain.model.UnitStatus
@@ -95,9 +95,9 @@ class Phase5ScoringAndPlacementTest {
         val firestore = mockk<FirebaseFirestore>()
         every { firestore.collection("curriculum") } throws IllegalStateException("Offline in unit test")
 
-        val a1 = FakeSpeakUpData.seedUnits.first { it.id == "A1-1" }
-        val b1 = FakeSpeakUpData.seedUnits.first { it.id == "B1-1" }
-        val b2 = FakeSpeakUpData.seedUnits.first { it.id == "B2-1" }
+        val a1 = CurriculumSeedData.seedUnits.first { it.id == "A1-1" }
+        val b1 = CurriculumSeedData.seedUnits.first { it.id == "B1-1" }
+        val b2 = CurriculumSeedData.seedUnits.first { it.id == "B2-1" }
         coEvery { dao.count() } returns 3
         every { dao.observeAll() } returns flowOf(
             listOf(

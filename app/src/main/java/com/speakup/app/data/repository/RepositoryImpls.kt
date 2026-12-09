@@ -17,7 +17,7 @@ import com.speakup.app.data.remote.FirebaseAuthDataSource
 import com.speakup.app.data.remote.PlacementRequestDto
 import com.speakup.app.data.remote.SpeakUpApiService
 import com.speakup.app.domain.service.ExtraDrillGenerator
-import com.speakup.app.data.seed.FakeSpeakUpData
+import com.speakup.app.data.seed.CurriculumSeedData
 import com.speakup.app.domain.model.AccentOption
 import com.speakup.app.domain.model.CefrLevel
 import com.speakup.app.domain.model.ChatMessage
@@ -165,7 +165,7 @@ class CurriculumRepositoryImpl @Inject constructor(
 
     override suspend fun ensureSeeded() {
         if (dao.count() == 0) {
-            val entities = FakeSpeakUpData.seedUnits.map { unit ->
+            val entities = CurriculumSeedData.seedUnits.map { unit ->
                 LessonUnitEntity(
                     id = unit.id,
                     level = unit.level.name,
@@ -254,13 +254,11 @@ class SessionRepositoryImpl @Inject constructor(
     override suspend fun getLatestReportForUnit(unitId: String): FeedbackReport? {
         val entity = reportDao.getLatestForUnit(unitId)
         return entity?.let { json.decodeFromString<FeedbackReport>(it.payloadJson) }
-            ?: FakeSpeakUpData.fakeFeedbackReport(unitId = unitId)
     }
 
     override suspend fun getReportById(sessionId: String): FeedbackReport? {
         val entity = reportDao.getById(sessionId)
         return entity?.let { json.decodeFromString<FeedbackReport>(it.payloadJson) }
-            ?: FakeSpeakUpData.fakeFeedbackReport()
     }
 
     override suspend fun saveReport(report: FeedbackReport) {
@@ -350,7 +348,7 @@ class SessionRepositoryImpl @Inject constructor(
         val avgPron = if (wordScores.isNotEmpty()) {
             wordScores.map { it.accuracyScore }.average().roundToInt()
         } else {
-            84
+            0
         }
 
         val report = FeedbackReport(
@@ -455,12 +453,6 @@ class ReviewRepositoryImpl @Inject constructor(
         )
     }
 
-    override suspend fun ensureFakeSeeded() {
-        if (dao.count() == 0) {
-            saveCards(FakeSpeakUpData.fakeReviewCards())
-        }
-    }
-
     private fun ReviewCardEntity.toDomain(): ReviewCard = ReviewCard(
         id = id,
         originalSentence = originalSentence,
@@ -500,9 +492,13 @@ class ProgressRepositoryImpl @Inject constructor(
             preferences.userProfile
         ) { reports, mistakes, profile ->
             if (reports.isEmpty()) {
-                FakeSpeakUpData.fakeProgressStats.copy(
+                UserProgressStats(
                     streakDays = profile.streakDays,
-                    totalXp = profile.totalXp
+                    totalXp = profile.totalXp,
+                    completedSessions = 0,
+                    totalSpeakingMinutes = 0,
+                    history = emptyList(),
+                    commonErrors = emptyList()
                 )
             } else {
                 val dateFormat = SimpleDateFormat("MMM d", Locale.US)

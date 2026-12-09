@@ -353,7 +353,7 @@ export function createApiRouter(
     try {
       const data = parsed.data;
       const computedFluency = data.words ? computeFluencyFromTimestamps(data.words) : null;
-      const wpm = data.wpm ?? computedFluency?.wpm ?? 110;
+      const wpm = data.wpm ?? computedFluency?.wpm ?? 0;
       const pauseCount = data.pauseCount ?? computedFluency?.pauseCount ?? 0;
       const fillerSummary =
         data.fillers?.join(", ") ||

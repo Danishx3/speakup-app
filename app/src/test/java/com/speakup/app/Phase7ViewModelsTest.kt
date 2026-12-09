@@ -3,9 +3,10 @@ package com.speakup.app
 import app.cash.turbine.test
 import com.speakup.app.data.audio.VoiceAudioRecorder
 import com.speakup.app.data.remote.DynamicBackendUrlInterceptor
-import com.speakup.app.data.seed.FakeSpeakUpData
+import com.speakup.app.data.seed.CurriculumSeedData
 import com.speakup.app.domain.model.CefrLevel
 import com.speakup.app.domain.model.GoalTrack
+import com.speakup.app.domain.model.PlacementResult
 import com.speakup.app.domain.model.UserProfile
 import com.speakup.app.domain.repository.AuthRepository
 import com.speakup.app.domain.repository.CurriculumRepository
@@ -84,7 +85,7 @@ class Phase7ViewModelsTest {
             goalTrack = GoalTrack.DAILY
         )
         every { prefsRepo.userProfile } returns flowOf(profile)
-        every { curriculumRepo.observeAllUnits() } returns flowOf(FakeSpeakUpData.seedUnits)
+        every { curriculumRepo.observeAllUnits() } returns flowOf(CurriculumSeedData.seedUnits)
         every { reviewRepo.observeDueCount(any()) } returns flowOf(3)
 
         val vm = HomeViewModel(curriculumRepo, reviewRepo, prefsRepo)
@@ -99,21 +100,29 @@ class Phase7ViewModelsTest {
     }
 
     @Test
-    fun `PlacementViewModel offline estimate updates level and unlocks curriculum`() = runTest {
+    fun `PlacementViewModel evaluates placement via backend and unlocks curriculum`() = runTest {
         val sessionRepo = mockk<SessionRepository>(relaxed = true)
         val curriculumRepo = mockk<CurriculumRepository>(relaxed = true)
         val prefsRepo = mockk<UserPreferencesRepository>(relaxed = true)
         val recorder = mockk<VoiceAudioRecorder>(relaxed = true)
         val pipeline = mockk<VoicePipelineRepository>(relaxed = true)
         every { recorder.amplitude } returns MutableStateFlow(0f)
+        coEvery { sessionRepo.submitPlacementTest(any(), any(), any()) } returns Result.success(
+            PlacementResult(
+                level = CefrLevel.B2,
+                confidence = 0.88f,
+                reason = "Clear expression.",
+                weakAreas = listOf("Articles")
+            )
+        )
 
         val vm = PlacementViewModel(sessionRepo, curriculumRepo, prefsRepo, recorder, pipeline)
-        vm.estimateLocallyOffline()
+        vm.evaluatePlacement()
         advanceUntilIdle()
 
-        assertNotNull(vm.uiState.value.result)
-        coVerify { prefsRepo.setPlacementResult(any()) }
-        coVerify { curriculumRepo.unlockUpToLevel(any()) }
+        assertEquals(CefrLevel.B2, vm.uiState.value.result?.level)
+        coVerify { prefsRepo.setPlacementResult(CefrLevel.B2) }
+        coVerify { curriculumRepo.unlockUpToLevel(CefrLevel.B2) }
     }
 
     @Test

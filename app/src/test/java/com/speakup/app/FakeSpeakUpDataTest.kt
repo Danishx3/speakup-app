@@ -1,6 +1,6 @@
 package com.speakup.app
 
-import com.speakup.app.data.seed.FakeSpeakUpData
+import com.speakup.app.data.seed.CurriculumSeedData
 import com.speakup.app.domain.model.CefrLevel
 import com.speakup.app.domain.model.TaskType
 import org.junit.Assert.assertEquals
@@ -11,7 +11,7 @@ class FakeSpeakUpDataTest {
 
     @Test
     fun `b1 seed units contain three complete units with patterns and drills`() {
-        val b1Units = FakeSpeakUpData.seedUnits.filter { it.level == CefrLevel.B1 }
+        val b1Units = CurriculumSeedData.seedUnits.filter { it.level == CefrLevel.B1 }
         assertEquals(3, b1Units.size)
         assertEquals(listOf("B1-1", "B1-2", "B1-3"), b1Units.map { it.id })
 
@@ -27,7 +27,7 @@ class FakeSpeakUpDataTest {
 
     @Test
     fun `seed drills cover diverse task types`() {
-        val usedTaskTypes = FakeSpeakUpData.seedUnits.flatMap { it.drills }.map { it.taskType }.toSet()
+        val usedTaskTypes = CurriculumSeedData.seedUnits.flatMap { it.drills }.map { it.taskType }.toSet()
         assertTrue(TaskType.REPEAT_AFTER_ME in usedTaskTypes)
         assertTrue(TaskType.SENTENCE_TRANSFORM in usedTaskTypes)
         assertTrue(TaskType.QUICK_QA in usedTaskTypes)

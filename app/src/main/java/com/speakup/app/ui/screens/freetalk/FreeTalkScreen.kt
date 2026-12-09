@@ -49,7 +49,7 @@ import androidx.lifecycle.viewModelScope
 import com.speakup.app.R
 import com.speakup.app.data.audio.RecordingResult
 import com.speakup.app.data.audio.VoiceAudioRecorder
-import com.speakup.app.data.seed.FakeSpeakUpData
+import com.speakup.app.data.seed.CurriculumSeedData
 import com.speakup.app.domain.model.ChatMessage
 import com.speakup.app.domain.model.ConversationContext
 import com.speakup.app.domain.model.VoiceError
@@ -68,7 +68,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 data class FreeTalkUiState(
-    val topics: List<Pair<String, String>> = FakeSpeakUpData.freeTalkTopics,
+    val topics: List<Pair<String, String>> = CurriculumSeedData.freeTalkTopics,
     val selectedTopicIndex: Int = 0,
     val customTopic: String? = null,
     val autoSilenceMode: Boolean = false,

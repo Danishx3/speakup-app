@@ -42,7 +42,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.speakup.app.R
-import com.speakup.app.data.seed.FakeSpeakUpData
 import com.speakup.app.domain.model.FeedbackReport
 import com.speakup.app.domain.model.VoiceError
 import com.speakup.app.domain.repository.SessionRepository
@@ -66,18 +65,18 @@ class FeedbackReportViewModel @Inject constructor(
     private val preferencesRepository: UserPreferencesRepository
 ) : ViewModel() {
 
-    private val sessionId: String = savedStateHandle["sessionId"] ?: "demo-session-B1-1"
+    private val sessionId: String = savedStateHandle["sessionId"] ?: ""
 
-    private val _report = MutableStateFlow(FakeSpeakUpData.fakeFeedbackReport())
-    val report: StateFlow<FeedbackReport> = _report.asStateFlow()
+    private val _report = MutableStateFlow<FeedbackReport?>(null)
+    val report: StateFlow<FeedbackReport?> = _report.asStateFlow()
 
     private val _ttsError = MutableStateFlow<VoiceError?>(null)
     val ttsError: StateFlow<VoiceError?> = _ttsError.asStateFlow()
 
     init {
         viewModelScope.launch {
-            sessionRepository.getReportById(sessionId)?.let {
-                _report.value = it
+            if (sessionId.isNotBlank()) {
+                _report.value = sessionRepository.getReportById(sessionId)
             }
         }
     }
@@ -128,6 +127,25 @@ fun FeedbackReportScreen(
             )
         }
     ) { padding ->
+        val currentReport = report
+        if (currentReport == null) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = stringResource(R.string.feedback_empty),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            return@Scaffold
+        }
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -141,11 +159,11 @@ fun FeedbackReportScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 ScoreRing(
-                    score = report.overallScore,
+                    score = currentReport.overallScore,
                     label = stringResource(R.string.feedback_overall_score)
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                Text(text = report.unitTitle, style = MaterialTheme.typography.titleLarge)
+                Text(text = currentReport.unitTitle, style = MaterialTheme.typography.titleLarge)
             }
 
             ttsError?.let { err ->
@@ -159,16 +177,16 @@ fun FeedbackReportScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SubScoreBar(stringResource(R.string.feedback_grammar), report.scores.grammar)
-                    SubScoreBar(stringResource(R.string.feedback_vocabulary), report.scores.vocabulary)
-                    SubScoreBar(stringResource(R.string.feedback_fluency), report.scores.fluency)
-                    SubScoreBar(stringResource(R.string.feedback_patterns), report.scores.patternUsage)
+                    SubScoreBar(stringResource(R.string.feedback_grammar), currentReport.scores.grammar)
+                    SubScoreBar(stringResource(R.string.feedback_vocabulary), currentReport.scores.vocabulary)
+                    SubScoreBar(stringResource(R.string.feedback_fluency), currentReport.scores.fluency)
+                    SubScoreBar(stringResource(R.string.feedback_patterns), currentReport.scores.patternUsage)
                 }
             }
 
             // Strengths
             Text(text = stringResource(R.string.feedback_strengths), style = MaterialTheme.typography.titleLarge)
-            report.strengths.forEach { strength ->
+            currentReport.strengths.forEach { strength ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Rounded.CheckCircle,
@@ -182,7 +200,7 @@ fun FeedbackReportScreen(
 
             // Top 3 Mistakes
             Text(text = stringResource(R.string.feedback_top_mistakes), style = MaterialTheme.typography.titleLarge)
-            report.topMistakes.take(3).forEach { mistake ->
+            currentReport.topMistakes.take(3).forEach { mistake ->
                 Card(
                     shape = RoundedCornerShape(18.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -236,7 +254,7 @@ fun FeedbackReportScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = report.nextStepAdvice,
+                        text = currentReport.nextStepAdvice,
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )

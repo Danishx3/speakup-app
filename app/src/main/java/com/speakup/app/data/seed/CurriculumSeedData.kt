@@ -1,26 +1,17 @@
-package com.speakup.app.data.seed
+﻿package com.speakup.app.data.seed
 
 import com.speakup.app.domain.model.CefrLevel
 import com.speakup.app.domain.model.DrillItem
-import com.speakup.app.domain.model.ErrorType
-import com.speakup.app.domain.model.ErrorTypeStat
-import com.speakup.app.domain.model.FeedbackReport
-import com.speakup.app.domain.model.FeedbackScores
 import com.speakup.app.domain.model.FinalTask
 import com.speakup.app.domain.model.GoalTrack
 import com.speakup.app.domain.model.LessonUnit
-import com.speakup.app.domain.model.MistakeItem
 import com.speakup.app.domain.model.PatternItem
-import com.speakup.app.domain.model.PatternUsage
-import com.speakup.app.domain.model.ProgressPoint
-import com.speakup.app.domain.model.ReviewCard
 import com.speakup.app.domain.model.RolePlayConfig
 import com.speakup.app.domain.model.TaskType
 import com.speakup.app.domain.model.UnitStatus
-import com.speakup.app.domain.model.UserProgressStats
 import com.speakup.app.domain.model.VocabularyItem
 
-object FakeSpeakUpData {
+object CurriculumSeedData {
 
     val placementQuestions: List<String> = listOf(
         "Tell me about your morning routine. What do you usually do before noon?",
@@ -49,7 +40,7 @@ object FakeSpeakUpData {
             patterns = listOf(
                 PatternItem(
                     id = "a1-p1",
-                    pattern = "I'm from… and I work as…",
+                    pattern = "I'm fromâ€¦ and I work asâ€¦",
                     meaning = "Share your hometown and job clearly",
                     examples = listOf(
                         "I'm from Seoul and I work as a designer.",
@@ -67,7 +58,7 @@ object FakeSpeakUpData {
                 DrillItem(
                     id = "a1-d1",
                     taskType = TaskType.REPEAT_AFTER_ME,
-                    targetPattern = "I'm from… and I work as…",
+                    targetPattern = "I'm fromâ€¦ and I work asâ€¦",
                     prompt = "Repeat: I'm from Tokyo and I work as a software developer.",
                     sampleAnswer = "I'm from Tokyo and I work as a software developer."
                 )
@@ -77,13 +68,13 @@ object FakeSpeakUpData {
                 characterPersonality = "Warm, curious teammate",
                 situation = "Grabbing coffee in the office kitchen on your first day.",
                 learnerGoal = "Introduce yourself and ask Maya two questions.",
-                openingLine = "Hi there! I don't think we've met yet. I'm Maya—what's your name?"
+                openingLine = "Hi there! I don't think we've met yet. I'm Mayaâ€”what's your name?"
             ),
             finalTask = FinalTask(
                 description = "Give a 30-second friendly self-introduction.",
                 successCriteria = listOf("State your name and city", "Mention your job or study", "Ask one follow-up question")
             ),
-            status = UnitStatus.COMPLETED,
+            status = UnitStatus.UNLOCKED,
             estimatedMinutes = 15
         ),
         // A2 sample unit (completed for level map demo)
@@ -96,7 +87,7 @@ object FakeSpeakUpData {
             patterns = listOf(
                 PatternItem(
                     id = "a2-p1",
-                    pattern = "Could I have… please?",
+                    pattern = "Could I haveâ€¦ please?",
                     meaning = "Polite way to ask for food, drinks, or items",
                     examples = listOf(
                         "Could I have a flat white, please?",
@@ -114,7 +105,7 @@ object FakeSpeakUpData {
                 DrillItem(
                     id = "a2-d1",
                     taskType = TaskType.QUICK_QA,
-                    targetPattern = "Could I have… please?",
+                    targetPattern = "Could I haveâ€¦ please?",
                     prompt = "Order an iced tea politely.",
                     sampleAnswer = "Could I have an iced tea, please?"
                 )
@@ -130,7 +121,7 @@ object FakeSpeakUpData {
                 description = "Order a full meal and ask about ingredients.",
                 successCriteria = listOf("Use 'Could I have...'", "Ask one question about the menu")
             ),
-            status = UnitStatus.COMPLETED,
+            status = UnitStatus.UNLOCKED,
             estimatedMinutes = 15
         ),
         // B1-1 (Full seed unit)
@@ -143,7 +134,7 @@ object FakeSpeakUpData {
             patterns = listOf(
                 PatternItem(
                     id = "b1-1-p1",
-                    pattern = "I've never…",
+                    pattern = "I've neverâ€¦",
                     meaning = "Talk about something you have not done at any time in your life",
                     examples = listOf(
                         "I've never tried sushi, but I'd love to.",
@@ -153,7 +144,7 @@ object FakeSpeakUpData {
                 ),
                 PatternItem(
                     id = "b1-1-p2",
-                    pattern = "Have you ever…?",
+                    pattern = "Have you everâ€¦?",
                     meaning = "Ask someone about their life experiences up to now",
                     examples = listOf(
                         "Have you ever traveled alone to another country?",
@@ -163,7 +154,7 @@ object FakeSpeakUpData {
                 ),
                 PatternItem(
                     id = "b1-1-p3",
-                    pattern = "The best experience I've had was…",
+                    pattern = "The best experience I've had wasâ€¦",
                     meaning = "Highlight a memorable life experience",
                     examples = listOf(
                         "The best experience I've had was hiking in Kyoto.",
@@ -184,14 +175,14 @@ object FakeSpeakUpData {
                 DrillItem(
                     id = "b1-1-d1",
                     taskType = TaskType.REPEAT_AFTER_ME,
-                    targetPattern = "I've never…",
+                    targetPattern = "I've neverâ€¦",
                     prompt = "Say smoothly: I've never been scuba diving, but it's on my bucket list.",
                     sampleAnswer = "I've never been scuba diving, but it's on my bucket list."
                 ),
                 DrillItem(
                     id = "b1-1-d2",
                     taskType = TaskType.SENTENCE_TRANSFORM,
-                    targetPattern = "Have you ever…?",
+                    targetPattern = "Have you everâ€¦?",
                     prompt = "Turn this into a question about life experience: 'You went camping in the rain.'",
                     hint = "Start with 'Have you ever...'",
                     sampleAnswer = "Have you ever gone camping in the rain?"
@@ -199,14 +190,14 @@ object FakeSpeakUpData {
                 DrillItem(
                     id = "b1-1-d3",
                     taskType = TaskType.QUICK_QA,
-                    targetPattern = "I've never…",
-                    prompt = "Have you ever eaten something really unusual? Answer using 'I've never…' or 'I've tried…'.",
+                    targetPattern = "I've neverâ€¦",
+                    prompt = "Have you ever eaten something really unusual? Answer using 'I've neverâ€¦' or 'I've triedâ€¦'.",
                     sampleAnswer = "I've never eaten insects, though I've tried spicy street food."
                 ),
                 DrillItem(
                     id = "b1-1-d4",
                     taskType = TaskType.FIX_THE_MISTAKE,
-                    targetPattern = "Have you ever…?",
+                    targetPattern = "Have you everâ€¦?",
                     prompt = "Fix this sentence aloud:",
                     wrongSentence = "Did you ever been to Canada before?",
                     hint = "Use 'Have you ever...' with the past participle.",
@@ -215,14 +206,14 @@ object FakeSpeakUpData {
                 DrillItem(
                     id = "b1-1-d5",
                     taskType = TaskType.STORYTELLING,
-                    targetPattern = "The best experience I've had was…",
-                    prompt = "Share a 2–3 sentence mini-story about a memorable trip or event.",
+                    targetPattern = "The best experience I've had wasâ€¦",
+                    prompt = "Share a 2â€“3 sentence mini-story about a memorable trip or event.",
                     sampleAnswer = "The best experience I've had was visiting Lisbon. I got lost in the old streets and found an amazing bakery."
                 ),
                 DrillItem(
                     id = "b1-1-d6",
                     taskType = TaskType.PICTURE_DESCRIBE,
-                    targetPattern = "I've never…",
+                    targetPattern = "I've neverâ€¦",
                     prompt = "Imagine a photo of hikers watching a sunrise above the clouds. Describe it and say if you've done it.",
                     picturePromptCaption = "Mountain hikers watching golden sunrise above sea of clouds",
                     sampleAnswer = "Two hikers are standing on a mountain peak above the clouds. I've never seen a sunrise that high up!"
@@ -232,7 +223,7 @@ object FakeSpeakUpData {
                 character = "Sam",
                 characterPersonality = "Adventurous, friendly coworker who loves food and travel",
                 situation = "Having dinner after work at a cozy restaurant and swapping life stories.",
-                learnerGoal = "Ask Sam at least two 'Have you ever…?' questions and share one experience you've never had.",
+                learnerGoal = "Ask Sam at least two 'Have you everâ€¦?' questions and share one experience you've never had.",
                 maxTurns = 8,
                 openingLine = "This place has amazing tacos! Have you ever tried anything really spicy on a trip?"
             ),
@@ -257,7 +248,7 @@ object FakeSpeakUpData {
             patterns = listOf(
                 PatternItem(
                     id = "b1-2-p1",
-                    pattern = "You should…",
+                    pattern = "You shouldâ€¦",
                     meaning = "Give direct, friendly advice",
                     examples = listOf(
                         "You should take a short walk between meetings.",
@@ -267,7 +258,7 @@ object FakeSpeakUpData {
                 ),
                 PatternItem(
                     id = "b1-2-p2",
-                    pattern = "Why don't you…?",
+                    pattern = "Why don't youâ€¦?",
                     meaning = "Make a gentle, practical suggestion",
                     examples = listOf(
                         "Why don't you try turning off notifications for an hour?",
@@ -277,7 +268,7 @@ object FakeSpeakUpData {
                 ),
                 PatternItem(
                     id = "b1-2-p3",
-                    pattern = "If I were you, I'd…",
+                    pattern = "If I were you, I'dâ€¦",
                     meaning = "Put yourself in someone's shoes to give thoughtful advice",
                     examples = listOf(
                         "If I were you, I'd get some rest before tomorrow's presentation.",
@@ -289,7 +280,7 @@ object FakeSpeakUpData {
             vocabulary = listOf(
                 VocabularyItem("overwhelmed", "Having too much to handle at once", "I feel overwhelmed when my inbox is full."),
                 VocabularyItem("prioritize", "Decide what is most important first", "Let's prioritize the client report today."),
-                VocabularyItem("take a break", "Rest briefly from work", "You've worked for three hours—take a break!"),
+                VocabularyItem("take a break", "Rest briefly from work", "You've worked for three hoursâ€”take a break!"),
                 VocabularyItem("burnout", "Deep exhaustion from too much stress", "Good boundaries help prevent burnout.")
             ),
             situation = "Helping a stressed friend or coworker plan their week and handle a tough decision.",
@@ -298,21 +289,21 @@ object FakeSpeakUpData {
                 DrillItem(
                     id = "b1-2-d1",
                     taskType = TaskType.REPEAT_AFTER_ME,
-                    targetPattern = "If I were you, I'd…",
+                    targetPattern = "If I were you, I'dâ€¦",
                     prompt = "Say clearly: If I were you, I'd take a break and finish the report tomorrow.",
                     sampleAnswer = "If I were you, I'd take a break and finish the report tomorrow."
                 ),
                 DrillItem(
                     id = "b1-2-d2",
                     taskType = TaskType.SENTENCE_TRANSFORM,
-                    targetPattern = "Why don't you…?",
+                    targetPattern = "Why don't youâ€¦?",
                     prompt = "Rewrite as a gentle suggestion: 'Write a checklist for the morning.'",
                     sampleAnswer = "Why don't you write a checklist for the morning?"
                 ),
                 DrillItem(
                     id = "b1-2-d3",
                     taskType = TaskType.FIX_THE_MISTAKE,
-                    targetPattern = "If I were you, I'd…",
+                    targetPattern = "If I were you, I'dâ€¦",
                     prompt = "Fix this advice sentence aloud:",
                     wrongSentence = "If I am you, I will call the client right now.",
                     hint = "Use 'were' and 'I'd' for hypothetical advice.",
@@ -321,21 +312,21 @@ object FakeSpeakUpData {
                 DrillItem(
                     id = "b1-2-d4",
                     taskType = TaskType.QUICK_QA,
-                    targetPattern = "You should…",
+                    targetPattern = "You shouldâ€¦",
                     prompt = "Your friend can't sleep because they drink espresso at 9 PM. Give advice!",
                     sampleAnswer = "You should switch to herbal tea after dinner."
                 ),
                 DrillItem(
                     id = "b1-2-d5",
                     taskType = TaskType.DEBATE,
-                    targetPattern = "If I were you, I'd…",
+                    targetPattern = "If I were you, I'dâ€¦",
                     prompt = "Your partner thinks working late every night proves dedication. Push back kindly with advice.",
                     sampleAnswer = "I understand, but if I were you, I'd protect my sleep so I work smarter."
                 ),
                 DrillItem(
                     id = "b1-2-d6",
                     taskType = TaskType.ONE_MINUTE_CHALLENGE,
-                    targetPattern = "Why don't you…?",
+                    targetPattern = "Why don't youâ€¦?",
                     prompt = "Speak for 60 seconds giving advice to someone starting their first remote job.",
                     sampleAnswer = "First, you should set up a quiet desk. Why don't you schedule short video coffee chats with teammates?"
                 )
@@ -369,7 +360,7 @@ object FakeSpeakUpData {
             patterns = listOf(
                 PatternItem(
                     id = "b1-3-p1",
-                    pattern = "I'm afraid…",
+                    pattern = "I'm afraidâ€¦",
                     meaning = "Soften bad news or point out a problem politely",
                     examples = listOf(
                         "I'm afraid my room hasn't been cleaned yet.",
@@ -379,7 +370,7 @@ object FakeSpeakUpData {
                 ),
                 PatternItem(
                     id = "b1-3-p2",
-                    pattern = "Would you mind…?",
+                    pattern = "Would you mindâ€¦?",
                     meaning = "Make a very polite request for action",
                     examples = listOf(
                         "Would you mind checking if another table is free?",
@@ -389,7 +380,7 @@ object FakeSpeakUpData {
                 ),
                 PatternItem(
                     id = "b1-3-p3",
-                    pattern = "I was wondering if…",
+                    pattern = "I was wondering ifâ€¦",
                     meaning = "Ask for a favor, refund, or change gently",
                     examples = listOf(
                         "I was wondering if we could move to a quieter room.",
@@ -410,14 +401,14 @@ object FakeSpeakUpData {
                 DrillItem(
                     id = "b1-3-d1",
                     taskType = TaskType.REPEAT_AFTER_ME,
-                    targetPattern = "I'm afraid…",
-                    prompt = "Say politely: I'm afraid this coffee is lukewarm—could I get a fresh one?",
-                    sampleAnswer = "I'm afraid this coffee is lukewarm—could I get a fresh one?"
+                    targetPattern = "I'm afraidâ€¦",
+                    prompt = "Say politely: I'm afraid this coffee is lukewarmâ€”could I get a fresh one?",
+                    sampleAnswer = "I'm afraid this coffee is lukewarmâ€”could I get a fresh one?"
                 ),
                 DrillItem(
                     id = "b1-3-d2",
                     taskType = TaskType.SENTENCE_TRANSFORM,
-                    targetPattern = "Would you mind…?",
+                    targetPattern = "Would you mindâ€¦?",
                     prompt = "Make this blunt request polite: 'Give me a different seat away from the door.'",
                     hint = "Use 'Would you mind + -ing...?'",
                     sampleAnswer = "Would you mind moving us to a seat away from the door?"
@@ -425,7 +416,7 @@ object FakeSpeakUpData {
                 DrillItem(
                     id = "b1-3-d3",
                     taskType = TaskType.FIX_THE_MISTAKE,
-                    targetPattern = "Would you mind…?",
+                    targetPattern = "Would you mindâ€¦?",
                     prompt = "Fix this sentence aloud:",
                     wrongSentence = "Would you mind to check the air conditioner in my room?",
                     hint = "Use the -ing form after 'Would you mind'.",
@@ -434,21 +425,21 @@ object FakeSpeakUpData {
                 DrillItem(
                     id = "b1-3-d4",
                     taskType = TaskType.QUICK_QA,
-                    targetPattern = "I was wondering if…",
+                    targetPattern = "I was wondering ifâ€¦",
                     prompt = "You received a scratched headphones box from a shop. Ask for a replacement politely.",
                     sampleAnswer = "I was wondering if I could exchange this for an unopened box."
                 ),
                 DrillItem(
                     id = "b1-3-d5",
                     taskType = TaskType.STORYTELLING,
-                    targetPattern = "I'm afraid…",
+                    targetPattern = "I'm afraidâ€¦",
                     prompt = "Briefly tell what happened when an order arrived wrong and how you solved it.",
                     sampleAnswer = "I told the waiter, 'I'm afraid I ordered the veggie pasta,' and he brought the right dish right away."
                 ),
                 DrillItem(
                     id = "b1-3-d6",
                     taskType = TaskType.ONE_MINUTE_CHALLENGE,
-                    targetPattern = "I was wondering if…",
+                    targetPattern = "I was wondering ifâ€¦",
                     prompt = "Speak for 60 seconds explaining a hotel problem and asking politely for a solution.",
                     sampleAnswer = "Excuse me, I'm afraid the street outside is very loud tonight. I was wondering if there's a quieter room available."
                 )
@@ -481,7 +472,7 @@ object FakeSpeakUpData {
             patterns = listOf(
                 PatternItem(
                     id = "b2-p1",
-                    pattern = "From my perspective…",
+                    pattern = "From my perspectiveâ€¦",
                     meaning = "Introduce a nuanced opinion professionally",
                     examples = listOf(
                         "From my perspective, we should test with five users first.",
@@ -517,7 +508,7 @@ object FakeSpeakUpData {
             patterns = listOf(
                 PatternItem(
                     id = "c1-p1",
-                    pattern = "Had we not…, we wouldn't have…",
+                    pattern = "Had we notâ€¦, we wouldn't haveâ€¦",
                     meaning = "Reflect on critical turning points using inversion",
                     examples = listOf(
                         "Had we not pivoted early, we wouldn't have hit our target.",
@@ -542,111 +533,6 @@ object FakeSpeakUpData {
             finalTask = FinalTask("Articulate impact and lessons learned concisely.", listOf("Use one inverted conditional")),
             status = UnitStatus.LOCKED,
             estimatedMinutes = 20
-        )
-    )
-
-    fun fakeFeedbackReport(unitId: String = "B1-1", unitTitle: String = "Talking About Experiences"): FeedbackReport =
-        FeedbackReport(
-            sessionId = "demo-session-$unitId",
-            unitId = unitId,
-            unitTitle = unitTitle,
-            overallScore = 84,
-            scores = FeedbackScores(
-                grammar = 80,
-                vocabulary = 86,
-                fluency = 83,
-                patternUsage = 88
-            ),
-            strengths = listOf(
-                "You used 'Have you ever...?' naturally to keep the conversation going.",
-                "Your pacing was calm and easy to understand (116 WPM)."
-            ),
-            topMistakes = listOf(
-                MistakeItem(
-                    id = "m1",
-                    original = "I have never went to Japan before.",
-                    corrected = "I have never been to Japan before.",
-                    errorType = ErrorType.TENSE,
-                    explanation = "Use the past participle 'been' (not 'went') after 'have never'."
-                ),
-                MistakeItem(
-                    id = "m2",
-                    original = "It was best experience in my life.",
-                    corrected = "It was the best experience of my life.",
-                    errorType = ErrorType.ARTICLE,
-                    explanation = "Superlatives like 'best' always take 'the' before them."
-                ),
-                MistakeItem(
-                    id = "m3",
-                    original = "I felt very exciting when we arrived.",
-                    corrected = "I felt very excited when we arrived.",
-                    errorType = ErrorType.WORD_CHOICE,
-                    explanation = "Use '-ed' ('excited') to describe how a person feels."
-                )
-            ),
-            patternUsed = listOf(
-                PatternUsage("I've never…", true, "I've never tried paragliding before."),
-                PatternUsage("Have you ever…?", true, "Have you ever traveled solo?")
-            ),
-            newWordsUsed = listOf("memorable", "bucket list", "worth it"),
-            nextStepAdvice = "Great momentum! Practice past participles like 'been', 'gone', and 'eaten' in your next warm-up.",
-            wpm = 116,
-            pauseCount = 2,
-            pronunciationScore = 85
-        )
-
-    fun fakeReviewCards(nowMs: Long = System.currentTimeMillis()): List<ReviewCard> = listOf(
-        ReviewCard(
-            id = "rc-1",
-            originalSentence = "I have never went to Japan before.",
-            correctedSentence = "I have never been to Japan before.",
-            explanation = "Use 'been' (past participle) with 'have never'.",
-            errorType = ErrorType.TENSE,
-            intervalDays = 1,
-            nextReviewAtMs = nowMs - 60_000L,
-            timesReviewed = 1
-        ),
-        ReviewCard(
-            id = "rc-2",
-            originalSentence = "If I am you, I will take the train.",
-            correctedSentence = "If I were you, I'd take the train.",
-            explanation = "Use 'If I were you, I'd...' for hypothetical advice.",
-            errorType = ErrorType.TENSE,
-            intervalDays = 3,
-            nextReviewAtMs = nowMs - 30_000L,
-            timesReviewed = 2
-        ),
-        ReviewCard(
-            id = "rc-3",
-            originalSentence = "Would you mind to open the window?",
-            correctedSentence = "Would you mind opening the window?",
-            explanation = "Follow 'Would you mind' with an -ing verb.",
-            errorType = ErrorType.WORD_CHOICE,
-            intervalDays = 1,
-            nextReviewAtMs = nowMs - 10_000L,
-            timesReviewed = 0
-        )
-    )
-
-    val fakeProgressStats: UserProgressStats = UserProgressStats(
-        streakDays = 6,
-        totalXp = 420,
-        completedSessions = 9,
-        totalSpeakingMinutes = 148,
-        history = listOf(
-            ProgressPoint("Mon", fluency = 70, grammar = 68, pronunciation = 74),
-            ProgressPoint("Tue", fluency = 73, grammar = 72, pronunciation = 76),
-            ProgressPoint("Wed", fluency = 75, grammar = 74, pronunciation = 79),
-            ProgressPoint("Thu", fluency = 79, grammar = 76, pronunciation = 81),
-            ProgressPoint("Fri", fluency = 81, grammar = 78, pronunciation = 83),
-            ProgressPoint("Sat", fluency = 83, grammar = 80, pronunciation = 85),
-            ProgressPoint("Sun", fluency = 86, grammar = 82, pronunciation = 87)
-        ),
-        commonErrors = listOf(
-            ErrorTypeStat(ErrorType.TENSE, count = 5, extraDrillTriggered = true),
-            ErrorTypeStat(ErrorType.ARTICLE, count = 3, extraDrillTriggered = true),
-            ErrorTypeStat(ErrorType.PREPOSITION, count = 2, extraDrillTriggered = false),
-            ErrorTypeStat(ErrorType.WORD_CHOICE, count = 2, extraDrillTriggered = false)
         )
     )
 }

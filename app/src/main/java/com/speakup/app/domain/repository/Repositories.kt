@@ -62,7 +62,6 @@ interface ReviewRepository {
     fun observeDueCount(nowMs: Long = System.currentTimeMillis()): Flow<Int>
     suspend fun saveCards(cards: List<ReviewCard>)
     suspend fun recordAttempt(cardId: String, isCorrect: Boolean)
-    suspend fun ensureFakeSeeded()
 }
 
 interface ProgressRepository {

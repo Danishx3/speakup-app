@@ -13,7 +13,7 @@ import com.speakup.app.data.remote.FeedbackScoresDto
 import com.speakup.app.data.remote.SpeakUpApiService
 import com.speakup.app.data.repository.CurriculumRepositoryImpl
 import com.speakup.app.data.repository.SessionRepositoryImpl
-import com.speakup.app.data.seed.FakeSpeakUpData
+import com.speakup.app.data.seed.CurriculumSeedData
 import com.speakup.app.domain.model.ChatMessage
 import com.speakup.app.domain.model.ErrorType
 import com.speakup.app.domain.model.UnitStatus
@@ -38,8 +38,8 @@ class Phase4SessionAndCurriculumTest {
         val dao = mockk<LessonUnitDao>(relaxed = true)
         val firestore = mockk<FirebaseFirestore>(relaxed = true)
 
-        val b12 = FakeSpeakUpData.seedUnits.first { it.id == "B1-2" }
-        val b13 = FakeSpeakUpData.seedUnits.first { it.id == "B1-3" }
+        val b12 = CurriculumSeedData.seedUnits.first { it.id == "B1-2" }
+        val b13 = CurriculumSeedData.seedUnits.first { it.id == "B1-3" }
         val entities = listOf(
             LessonUnitEntity(b12.id, b12.level.name, b12.orderIndex, b12.title, b12.goalTrack.name, json.encodeToString(b12), UnitStatus.UNLOCKED.name),
             LessonUnitEntity(b13.id, b13.level.name, b13.orderIndex, b13.title, b13.goalTrack.name, json.encodeToString(b13), UnitStatus.LOCKED.name)
@@ -90,7 +90,7 @@ class Phase4SessionAndCurriculumTest {
         assertTrue(drillRes.isSuccess)
         assertTrue(drillRes.getOrThrow().isCorrect)
 
-        val unit = FakeSpeakUpData.seedUnits.first { it.id == "B1-1" }
+        val unit = CurriculumSeedData.seedUnits.first { it.id == "B1-1" }
         val messages = listOf(
             ChatMessage("1", isLearner = false, text = "Have you ever traveled?", timestampMs = 1L),
             ChatMessage("2", isLearner = true, text = "I have never went to Japan.", timestampMs = 2L)
