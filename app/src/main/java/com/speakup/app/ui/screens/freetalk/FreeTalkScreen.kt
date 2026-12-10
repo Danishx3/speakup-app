@@ -13,13 +13,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -52,10 +56,13 @@ import com.speakup.app.data.audio.VoiceAudioRecorder
 import com.speakup.app.data.seed.CurriculumSeedData
 import com.speakup.app.domain.model.ChatMessage
 import com.speakup.app.domain.model.ConversationContext
+import com.speakup.app.domain.model.ReviewCard
 import com.speakup.app.domain.model.VoiceError
 import com.speakup.app.domain.model.VoicePipelineEvent
+import com.speakup.app.domain.repository.ReviewRepository
 import com.speakup.app.domain.repository.UserPreferencesRepository
 import com.speakup.app.domain.repository.VoicePipelineRepository
+import com.speakup.app.ui.components.EncouragingFeedbackBanner
 import com.speakup.app.ui.components.SpeakUpMicButton
 import com.speakup.app.ui.components.TranscriptBubble
 import com.speakup.app.ui.components.VoiceErrorBanner
@@ -72,6 +79,9 @@ data class FreeTalkUiState(
     val selectedTopicIndex: Int = 0,
     val customTopic: String? = null,
     val autoSilenceMode: Boolean = false,
+    val teachMistakes: Boolean = true,
+    val latestGrammarTip: VoicePipelineEvent.GrammarTip? = null,
+    val tipSavedToReview: Boolean = false,
     val isRecording: Boolean = false,
     val isProcessing: Boolean = false,
     val voiceError: VoiceError? = null,
@@ -89,7 +99,8 @@ data class FreeTalkUiState(
 class FreeTalkViewModel @Inject constructor(
     private val audioRecorder: VoiceAudioRecorder,
     private val voicePipeline: VoicePipelineRepository,
-    private val preferencesRepository: UserPreferencesRepository
+    private val preferencesRepository: UserPreferencesRepository,
+    private val reviewRepository: ReviewRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(FreeTalkUiState())
@@ -109,6 +120,8 @@ class FreeTalkViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(
             selectedTopicIndex = index,
             customTopic = null,
+            latestGrammarTip = null,
+            tipSavedToReview = false,
             isRecording = false,
             isProcessing = false,
             voiceError = null,
@@ -129,6 +142,8 @@ class FreeTalkViewModel @Inject constructor(
         viewModelScope.launch { voicePipeline.stopPlayback() }
         _uiState.value = _uiState.value.copy(
             customTopic = cleaned,
+            latestGrammarTip = null,
+            tipSavedToReview = false,
             isRecording = false,
             isProcessing = false,
             voiceError = null,
@@ -145,6 +160,34 @@ class FreeTalkViewModel @Inject constructor(
 
     fun toggleAutoSilenceMode(enabled: Boolean) {
         _uiState.value = _uiState.value.copy(autoSilenceMode = enabled)
+    }
+
+    fun toggleTeachMistakes(enabled: Boolean) {
+        _uiState.value = _uiState.value.copy(teachMistakes = enabled)
+    }
+
+    fun hearCorrectedTip(sentence: String) {
+        viewModelScope.launch {
+            val profile = preferencesRepository.userProfile.first()
+            voicePipeline.speakText(sentence, profile.accent, profile.speechSpeed)
+        }
+    }
+
+    fun saveLatestTipToReview() {
+        val tip = _uiState.value.latestGrammarTip ?: return
+        viewModelScope.launch {
+            val card = ReviewCard(
+                id = "ft-card-${System.currentTimeMillis()}",
+                originalSentence = tip.original,
+                correctedSentence = tip.corrected,
+                explanation = tip.tip,
+                errorType = tip.errorType,
+                intervalDays = 1,
+                nextReviewAtMs = System.currentTimeMillis()
+            )
+            reviewRepository.saveCards(listOf(card))
+            _uiState.value = _uiState.value.copy(tipSavedToReview = true)
+        }
     }
 
     fun requestHint() {
@@ -200,7 +243,12 @@ class FreeTalkViewModel @Inject constructor(
     }
 
     private suspend fun processRecordedAudio(wavFile: java.io.File, spokenSeconds: Int) {
-        _uiState.value = _uiState.value.copy(isProcessing = true, voiceError = null)
+        _uiState.value = _uiState.value.copy(
+            isProcessing = true,
+            voiceError = null,
+            latestGrammarTip = null,
+            tipSavedToReview = false
+        )
         val profile = preferencesRepository.userProfile.first()
         val activeSituation = _uiState.value.customTopic
             ?: _uiState.value.topics[_uiState.value.selectedTopicIndex].let { "${it.first}: ${it.second}" }
@@ -208,12 +256,13 @@ class FreeTalkViewModel @Inject constructor(
             level = profile.currentLevel,
             patterns = listOf("Natural follow-up questions", "Connecting ideas smoothly"),
             character = "Alex",
-            characterPersonality = "Warm, attentive conversation partner",
+            characterPersonality = "Warm, attentive friend and supportive English coach",
             situation = activeSituation,
-            learnerGoal = "Have an open, natural conversation on the topic",
+            learnerGoal = "Have an open, natural conversation and learn from mistakes",
             maxTurns = 12,
             accent = profile.accent,
-            speed = profile.speechSpeed
+            speed = profile.speechSpeed,
+            mode = if (_uiState.value.teachMistakes) "freetalk" else "roleplay"
         )
 
         val historySnapshot = _uiState.value.messages
@@ -249,6 +298,12 @@ class FreeTalkViewModel @Inject constructor(
                         if (msg.id == streamingId) msg.copy(text = event.accumulatedText) else msg
                     }
                     _uiState.value = _uiState.value.copy(messages = updated)
+                }
+                is VoicePipelineEvent.GrammarTip -> {
+                    _uiState.value = _uiState.value.copy(
+                        latestGrammarTip = event,
+                        tipSavedToReview = false
+                    )
                 }
                 is VoicePipelineEvent.TutorDone -> {
                     val updated = _uiState.value.messages.map { msg ->
@@ -326,7 +381,7 @@ fun FreeTalkScreen(
                 .fillMaxSize()
                 .padding(padding)
                 .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(
                 text = stringResource(R.string.freetalk_subtitle),
@@ -365,6 +420,21 @@ fun FreeTalkScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
+                    text = stringResource(R.string.freetalk_teach_toggle),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Switch(
+                    checked = state.teachMistakes,
+                    onCheckedChange = viewModel::toggleTeachMistakes
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
                     text = stringResource(R.string.roleplay_auto_silence),
                     style = MaterialTheme.typography.bodyMedium
                 )
@@ -382,6 +452,41 @@ fun FreeTalkScreen(
             ) {
                 state.messages.forEach { message ->
                     TranscriptBubble(message = message)
+                }
+
+                state.latestGrammarTip?.let { tip ->
+                    EncouragingFeedbackBanner(
+                        isCorrect = false,
+                        correctedSentence = tip.corrected,
+                        tip = tip.tip
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilledTonalButton(
+                            onClick = { viewModel.hearCorrectedTip(tip.corrected) },
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        ) {
+                            Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(stringResource(R.string.feedback_hear_correct))
+                        }
+                        OutlinedButton(
+                            onClick = viewModel::saveLatestTipToReview,
+                            enabled = !state.tipSavedToReview,
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        ) {
+                            Icon(Icons.Rounded.BookmarkAdd, contentDescription = null)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                stringResource(
+                                    if (state.tipSavedToReview) {
+                                        R.string.freetalk_saved_to_review
+                                    } else {
+                                        R.string.freetalk_save_to_review
+                                    }
+                                )
+                            )
+                        }
+                    }
                 }
             }
 
@@ -407,7 +512,7 @@ fun FreeTalkScreen(
                 Text(stringResource(R.string.freetalk_hint_button))
             }
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(2.dp))
 
             SpeakUpMicButton(
                 isRecording = state.isRecording,

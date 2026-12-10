@@ -67,6 +67,7 @@ class VoicePipelineRepositoryImplTest {
             """{"type":"audio_chunk","index":0,"sentence":"Oh nice!","mimeType":"audio/mpeg","audioBase64":"$chunk0"}""",
             """{"type":"text_delta","text":"Have you ever tried ramen?"}""",
             """{"type":"audio_chunk","index":1,"sentence":"Have you ever tried ramen?","mimeType":"audio/mpeg","audioBase64":"$chunk1"}""",
+            """{"type":"grammar_tip","hasMistake":true,"original":"I never went","corrected":"I have never been","tip":"Use been after have never.","errorType":"tense"}""",
             """{"type":"done","fullReply":"Oh nice! Have you ever tried ramen?","filtered":false}"""
         ).joinToString("\n")
 
@@ -81,6 +82,7 @@ class VoicePipelineRepositoryImplTest {
         ).toList()
 
         assertTrue(events.any { it is VoicePipelineEvent.Transcribed && it.transcript.contains("Tokyo") })
+        assertTrue(events.any { it is VoicePipelineEvent.GrammarTip && it.corrected == "I have never been" })
         assertTrue(events.any { it is VoicePipelineEvent.TutorDone && it.fullReply.contains("ramen") })
 
         coVerify(exactly = 1) { player.resetQueue() }

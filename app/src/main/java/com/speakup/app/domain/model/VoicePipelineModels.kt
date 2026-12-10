@@ -18,6 +18,14 @@ sealed interface VoicePipelineEvent {
     ) : VoicePipelineEvent
 
     data class TutorTextDelta(val delta: String, val accumulatedText: String) : VoicePipelineEvent
+
+    data class GrammarTip(
+        val original: String,
+        val corrected: String,
+        val tip: String,
+        val errorType: ErrorType
+    ) : VoicePipelineEvent
+
     data class TutorDone(val fullReply: String, val wasFiltered: Boolean = false) : VoicePipelineEvent
     data class Failed(val error: VoiceError) : VoicePipelineEvent
 }
@@ -31,5 +39,6 @@ data class ConversationContext(
     val learnerGoal: String,
     val maxTurns: Int = 8,
     val accent: AccentOption = AccentOption.AMERICAN,
-    val speed: SpeechSpeedOption = SpeechSpeedOption.NORMAL_1_0X
+    val speed: SpeechSpeedOption = SpeechSpeedOption.NORMAL_1_0X,
+    val mode: String = "roleplay"
 )

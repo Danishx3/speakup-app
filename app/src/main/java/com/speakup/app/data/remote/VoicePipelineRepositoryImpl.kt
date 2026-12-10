@@ -5,6 +5,7 @@ import com.speakup.app.data.audio.VoiceAudioRecorder
 import com.speakup.app.domain.model.AccentOption
 import com.speakup.app.domain.model.ChatMessage
 import com.speakup.app.domain.model.ConversationContext
+import com.speakup.app.domain.model.ErrorType
 import com.speakup.app.domain.model.PhonemeScore
 import com.speakup.app.domain.model.PronunciationWordScore
 import com.speakup.app.domain.model.SpeechSpeedOption
@@ -102,7 +103,8 @@ class VoicePipelineRepositoryImpl @Inject constructor(
                 learnerGoal = context.learnerGoal,
                 maxTurns = context.maxTurns,
                 accent = context.accent.code,
-                speed = context.speed.multiplier
+                speed = context.speed.multiplier,
+                mode = context.mode
             )
 
             val responseBody = apiService.chatStream(chatRequest)
@@ -132,6 +134,20 @@ class VoicePipelineRepositoryImpl @Inject constructor(
                                 bytes = bytes,
                                 mimeType = event.mimeType ?: "audio/mpeg",
                                 speed = context.speed.multiplier
+                            )
+                        }
+                    }
+                    "grammar_tip" -> {
+                        if (event.hasMistake == true && !event.corrected.isNullOrBlank()) {
+                            val type = ErrorType.entries.firstOrNull { it.id == event.errorType }
+                                ?: ErrorType.OTHER
+                            emit(
+                                VoicePipelineEvent.GrammarTip(
+                                    original = event.original.orEmpty(),
+                                    corrected = event.corrected,
+                                    tip = event.tip.orEmpty(),
+                                    errorType = type
+                                )
                             )
                         }
                     }

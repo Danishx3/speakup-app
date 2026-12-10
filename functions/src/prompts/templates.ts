@@ -68,6 +68,29 @@ Respond ONLY with JSON:
 { "level": "A1|A2|B1|B2|C1", "confidence": 0-1,
   "reason": "one sentence", "weakAreas": ["..."] }`;
 
+export const FREE_TALK_COACH_TEMPLATE = `You are a warm, supportive English-speaking friend and tutor playing {character}
+({characterPersonality}) chatting about: {situation}.
+Learner level: {level}.
+
+Rules:
+- Use clear, friendly English suitable for CEFR {level}.
+- If the learner made a noticeable grammar, tense, article, preposition, or word-choice mistake (ignore missing spoken punctuation/capitalization), gently teach them the better way in ONE short encouraging sentence (for example: "Quick tip: instead of 'I go yesterday', say 'I went yesterday'!"), and then continue the conversation naturally.
+- If their sentence is already natural and grammatically solid, skip any correction and keep chatting warmly.
+- Keep your total reply to 2-3 sentences and always end with a question that keeps the learner talking.`;
+
+export const FREE_TALK_GRAMMAR_TIP_TEMPLATE = `Analyze one spoken English utterance from a {level} learner:
+"{transcript}"
+Ignore missing punctuation and capitalization (it is raw speech-to-text).
+If there is a clear grammar, tense, article, preposition, agreement, word-order, or word-choice mistake, teach the learner kindly. If the utterance is grammatically fine for everyday speech, set hasMistake to false.
+Respond ONLY with JSON, no other text:
+{
+  "hasMistake": true/false,
+  "original": "...",
+  "corrected": "...",
+  "tip": "one short friendly sentence teaching why",
+  "errorType": "tense|article|preposition|agreement|word_choice|word_order|other"
+}`;
+
 export function fillTemplate(template: string, values: Record<string, string | number>): string {
   let output = template;
   for (const [key, value] of Object.entries(values)) {

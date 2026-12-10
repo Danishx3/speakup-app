@@ -53,7 +53,8 @@ data class ChatRequestDto(
     val learnerGoal: String,
     val maxTurns: Int = 8,
     val accent: String = "en-US",
-    val speed: Float = 1.0f
+    val speed: Float = 1.0f,
+    val mode: String = "roleplay"
 )
 
 @Serializable
@@ -66,6 +67,11 @@ data class ChatStreamEventDto(
     val audioBase64: String? = null,
     val fullReply: String? = null,
     val filtered: Boolean? = null,
+    val hasMistake: Boolean? = null,
+    val original: String? = null,
+    val corrected: String? = null,
+    val tip: String? = null,
+    val errorType: String? = null,
     val error: String? = null
 )
 
@@ -73,7 +79,8 @@ data class ChatStreamEventDto(
 data class TtsRequestDto(
     val text: String,
     val accent: String = "en-US",
-    val speed: Float = 1.0f
+    val speed: Float = 1.0f,
+    val mode: String = "roleplay"
 )
 
 @Serializable

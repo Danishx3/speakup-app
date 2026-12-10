@@ -130,9 +130,10 @@ class Phase7ViewModelsTest {
         val recorder = mockk<VoiceAudioRecorder>(relaxed = true)
         val pipeline = mockk<VoicePipelineRepository>(relaxed = true)
         val prefsRepo = mockk<UserPreferencesRepository>(relaxed = true)
+        val reviewRepo = mockk<ReviewRepository>(relaxed = true)
         every { recorder.amplitude } returns MutableStateFlow(0f)
 
-        val vm = FreeTalkViewModel(recorder, pipeline, prefsRepo)
+        val vm = FreeTalkViewModel(recorder, pipeline, prefsRepo, reviewRepo)
         vm.startCustomTopic("Preparing for an international conference")
         assertEquals("Preparing for an international conference", vm.uiState.value.customTopic)
         assertTrue(vm.uiState.value.messages.first().text.contains("Preparing for an international conference"))

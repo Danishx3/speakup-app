@@ -78,6 +78,15 @@ export class MockLlmProvider implements LlmProvider {
         nextStepAdvice: "Practice past participles like 'been', 'gone', and 'eaten' tomorrow."
       });
     }
+    if (userPrompt.includes("Analyze one spoken English utterance")) {
+      return JSON.stringify({
+        hasMistake: true,
+        original: "I have never went to Kyoto.",
+        corrected: "I have never been to Kyoto.",
+        tip: "Use the past participle 'been' instead of 'went' after 'have never'.",
+        errorType: "tense"
+      });
+    }
     if (userPrompt.includes("assess a new learner")) {
       return JSON.stringify({
         level: "B1",

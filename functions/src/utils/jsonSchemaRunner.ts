@@ -115,3 +115,11 @@ export const PlacementResultSchema = z.object({
   reason: z.string(),
   weakAreas: z.array(z.string())
 });
+
+export const GrammarTipSchema = z.object({
+  hasMistake: z.boolean(),
+  original: z.string(),
+  corrected: z.string(),
+  tip: z.string(),
+  errorType: ErrorTypeSchema
+});

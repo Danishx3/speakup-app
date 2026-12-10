@@ -5,6 +5,8 @@ import {
   DRILL_CHECKER_TEMPLATE,
   FEEDBACK_REPORT_TEMPLATE,
   fillTemplate,
+  FREE_TALK_COACH_TEMPLATE,
+  FREE_TALK_GRAMMAR_TIP_TEMPLATE,
   PLACEMENT_TEST_TEMPLATE,
   ROLE_PLAY_TUTOR_TEMPLATE
 } from "../prompts/templates.js";
@@ -16,6 +18,7 @@ import {
   completeAndValidateJson,
   DrillCheckSchema,
   FeedbackReportSchema,
+  GrammarTipSchema,
   PlacementResultSchema
 } from "../utils/jsonSchemaRunner.js";
 import { parseMultipartAudio } from "../utils/multipartParser.js";
@@ -39,7 +42,8 @@ const ChatRequestSchema = z.object({
   learnerGoal: z.string().default("Speak naturally using the target patterns"),
   maxTurns: z.number().int().positive().default(8),
   accent: z.enum(["en-US", "en-GB"]).default("en-US"),
-  speed: z.number().min(0.5).max(1.5).default(1.0)
+  speed: z.number().min(0.5).max(1.5).default(1.0),
+  mode: z.enum(["roleplay", "freetalk"]).default("roleplay")
 });
 
 const TtsRequestSchema = z.object({
@@ -217,15 +221,36 @@ export function createApiRouter(
         return;
       }
 
-      const systemPrompt = fillTemplate(ROLE_PLAY_TUTOR_TEMPLATE, {
-        character: input.character,
-        characterPersonality: input.characterPersonality,
-        situation: input.situation,
-        level: input.level,
-        patterns: input.patterns.join(", "),
-        learnerGoal: input.learnerGoal,
-        maxTurns: input.maxTurns
-      });
+      const systemPrompt =
+        input.mode === "freetalk"
+          ? fillTemplate(FREE_TALK_COACH_TEMPLATE, {
+              character: input.character,
+              characterPersonality: input.characterPersonality,
+              situation: input.situation,
+              level: input.level
+            })
+          : fillTemplate(ROLE_PLAY_TUTOR_TEMPLATE, {
+              character: input.character,
+              characterPersonality: input.characterPersonality,
+              situation: input.situation,
+              level: input.level,
+              patterns: input.patterns.join(", "),
+              learnerGoal: input.learnerGoal,
+              maxTurns: input.maxTurns
+            });
+
+      const grammarTipPromise =
+        input.mode === "freetalk"
+          ? completeAndValidateJson(
+              providers.llm,
+              "claude-haiku-5-5",
+              fillTemplate(FREE_TALK_GRAMMAR_TIP_TEMPLATE, {
+                level: input.level,
+                transcript: input.transcript
+              }),
+              GrammarTipSchema
+            ).catch(() => null)
+          : Promise.resolve(null);
 
       const messages: LlmMessage[] = [
         ...input.history,
@@ -260,7 +285,7 @@ export function createApiRouter(
         model: "claude-haiku-5-5",
         systemPrompt,
         messages,
-        maxTokens: 280,
+        maxTokens: 320,
         temperature: 0.65
       })) {
         fullReply += delta;
@@ -278,6 +303,17 @@ export function createApiRouter(
       }
 
       await ttsChain;
+      const grammarTip = await grammarTipPromise;
+      if (grammarTip && grammarTip.hasMistake) {
+        writeEvent({
+          type: "grammar_tip",
+          hasMistake: true,
+          original: grammarTip.original,
+          corrected: grammarTip.corrected,
+          tip: grammarTip.tip,
+          errorType: grammarTip.errorType
+        });
+      }
       writeEvent({ type: "done", fullReply: fullReply.trim(), filtered: false });
       res.end();
     } catch (err) {

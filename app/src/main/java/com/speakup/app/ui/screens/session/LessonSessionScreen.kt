@@ -478,6 +478,7 @@ class LessonSessionViewModel @Inject constructor(
                     }
                     _uiState.value = _uiState.value.copy(rolePlayMessages = updated)
                 }
+                is VoicePipelineEvent.GrammarTip -> Unit
                 is VoicePipelineEvent.TutorDone -> {
                     val updated = _uiState.value.rolePlayMessages.map { msg ->
                         if (msg.id == streamingId) msg.copy(text = event.fullReply) else msg

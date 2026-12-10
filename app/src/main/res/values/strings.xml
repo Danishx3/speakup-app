@@ -163,6 +163,9 @@
     <string name="freetalk_custom_topic_chip">Custom Topic</string>
     <string name="freetalk_custom_topic_hint">e.g., Preparing for a move to London</string>
     <string name="freetalk_start_topic">Start Topic</string>
+    <string name="freetalk_teach_toggle">Correct &amp; teach my mistakes</string>
+    <string name="freetalk_save_to_review">Save to Review</string>
+    <string name="freetalk_saved_to_review">Saved to Review Cards</string>
     <string name="freetalk_hint_button">Need a starter phrase?</string>
 
     <!-- Progress -->

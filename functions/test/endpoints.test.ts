@@ -79,6 +79,22 @@ test("all 7 backend endpoints work end-to-end with mock providers", async () => 
     assert.ok(events.some((e) => e.type === "audio_chunk" && Boolean(e.audioBase64)));
     assert.ok(events.some((e) => e.type === "done"));
 
+    // 2b. /chat in freetalk mode emits grammar_tip correction
+    const ftRes = await fetch(`${baseUrl}/chat`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        transcript: "I have never went to Kyoto.",
+        mode: "freetalk"
+      })
+    });
+    assert.equal(ftRes.status, 200);
+    const ftEvents = (await ftRes.text())
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line) as { type: string; hasMistake?: boolean; corrected?: string });
+    assert.ok(ftEvents.some((e) => e.type === "grammar_tip" && e.hasMistake === true && Boolean(e.corrected)));
+
     // 3. /tts
     const ttsRes = await fetch(`${baseUrl}/tts`, {
       method: "POST",
